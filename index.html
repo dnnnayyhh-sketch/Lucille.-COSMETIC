@@ -22,7 +22,7 @@
       --blush: #F4E6E2;
       --blush-soft: #FBF4F1;
       --border: rgba(23, 22, 27, 0.08);
-      --glass: rgba(250, 248, 246, 0.8);
+      --glass: rgba(250, 248, 246, 0.82);
       --success: #248562;
       --danger: #CF4356;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -61,7 +61,7 @@
     #goldPreloader.hide { opacity: 0; transform: scale(1.08); visibility: hidden; pointer-events: none; }
     .gold-aura {
       position: absolute; width: 320px; height: 320px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, transparent 68%);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, transparent 68%);
       filter: blur(22px); animation: goldPulse 2.8s ease-in-out infinite;
     }
     @keyframes goldPulse { 0%,100%{transform:scale(0.95);opacity:0.7} 50%{transform:scale(1.12);opacity:1} }
@@ -82,7 +82,6 @@
       background: linear-gradient(110deg, #9A7228 0%, #FBF0C4 28%, #D4AF37 50%, #FFF7D6 72%, #9A7228 100%);
       background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       animation: shimmerGold 2.6s linear infinite;
-      text-shadow: 0 6px 30px rgba(212, 175, 55, 0.25);
     }
     @keyframes shimmerGold { to { background-position: 220% center; } }
     .gold-sub {
@@ -205,6 +204,7 @@
     .hero-visual {
       position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 4.6;
       box-shadow: 0 16px 36px rgba(200, 125, 107, 0.2); border: 1.5px solid rgba(255,255,255,0.9);
+      cursor: pointer;
     }
     .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
     .hero-visual:hover img { transform: scale(1.06); }
@@ -272,15 +272,15 @@
     .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(212,175,55,0.45); }
 
     .product-media {
-      position: relative; aspect-ratio: 4 / 3.4; overflow: hidden;
-      background: linear-gradient(145deg, #FBF6F3, #F3E9E2);
+      position: relative; aspect-ratio: 4 / 3.5; overflow: hidden; padding: 18px;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F7EFEA 100%);
+      display: flex; align-items: center; justify-content: center;
     }
-    .product-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+    .product-media img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      transition: transform 0.8s var(--ease);
+    }
     .product-card:hover .product-media img { transform: scale(1.06); }
-    .product-media::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(23,22,27,0.04) 60%, rgba(255,255,255,0.95) 100%);
-    }
 
     .product-crest-seal {
       position: absolute; bottom: 12px; left: 14px; z-index: 3;
@@ -294,15 +294,16 @@
       position: absolute; top: 14px; right: 14px; z-index: 3;
       background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
       color: var(--ink); padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      border: 1px solid var(--border);
     }
-    .product-badge.hot { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #FFF; }
+    .product-badge.hot { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #FFF; border: none; }
     .rating-chip {
       position: absolute; top: 14px; left: 14px; z-index: 3;
-      background: rgba(23,22,27,0.78); backdrop-filter: blur(8px);
+      background: rgba(23,22,27,0.82); backdrop-filter: blur(8px);
       color: #FBF0C4; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
     }
 
-    .product-body { padding: 6px 18px 18px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 2; }
+    .product-body { padding: 12px 18px 18px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 2; }
     .product-meta-line { font-size: 0.73rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 3px; }
     .product-name { font-size: 1.1rem; font-weight: 900; margin-bottom: 5px; }
     .product-subtitle { font-size: 0.81rem; color: var(--ink-soft); margin-bottom: 14px; }
@@ -392,7 +393,7 @@
     .drawer-scroll { overflow-y: auto; padding: 16px 18px calc(24px + env(safe-area-inset-bottom)); flex: 1; }
 
     .cart-item { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 11px; display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
-    .cart-item img { width: 58px; height: 58px; border-radius: 13px; object-fit: cover; flex-shrink: 0; }
+    .cart-item img { width: 58px; height: 58px; border-radius: 13px; object-fit: contain; background: #F7EFEA; padding: 4px; flex-shrink: 0; }
     .cart-item-info { flex: 1; min-width: 0; }
     .cart-item-name { font-size: 0.86rem; font-weight: 800; }
     .cart-item-price { font-size: 0.84rem; font-weight: 800; color: var(--accent-dark); }
@@ -502,12 +503,12 @@
       </div>
 
       <div class="hero-visual-grid">
-        <div class="hero-visual">
+        <div class="hero-visual" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
           <img src="https://i.postimg.cc/7YV72htf/IMG-f5c9d46f-1330-46a5-a807-6989371e2baf.jpg" alt="العناية بالبشرة لوسيل" />
           <div class="hero-crest-stamp">✦ LUCILLE</div>
           <div class="hero-tag-bottom">العناية بالبشرة</div>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
           <img src="https://i.postimg.cc/zDwHs3rg/IMG-03b70fb2-a4ea-4a84-8f80-ebcfedbcfc49.jpg" alt="العناية بالجسم لوسيل" />
           <div class="hero-tag-bottom">العناية بالجسم</div>
         </div>
@@ -645,31 +646,11 @@
 
     const PRODUCTS = [
       {
-        id: "greentea-scrub", category: "body", catLabel: "العناية بالجسم • 250 غ",
-        name: "مقشّر الجسم بالشاي الأخضر والألوفيرا",
-        subtitle: "رائحة منعشة تستحضر أوراق الشاي، مع بلورات سكر خضراء وزيت اللوز الحلو ومستخلصَي الشاي الأخضر والألوفيرا.",
-        usd: 17, oldUsd: 21, rating: "4.8", badge: "انتعاش عشبي", hot: false,
-        img: "https://i.postimg.cc/2jdLs3DW/IMG-bc766dbc-2c65-45a8-95f3-05f7d0eba8fc.jpg",
-        acc1Title: "الرائحة والقوام وأبرز المكوّنات",
-        specs: [
-          { k: "العائلة العطرية", v: "عشبي منعش (انتعاش أوراق الشاي)" },
-          { k: "القوام", v: "يبدو السكر الأخضر متماسكاً في العبوة، وتتفرّق بلوراته مع الماء والتدليك الخفيف." },
-          { k: "أبرز المكوّنات", v: "حبيبات السكر • مستخلص الشاي الأخضر • الألوفيرا • زيت اللوز الحلو" }
-        ],
-        acc2Title: "روتين العناية بالجسم (أثناء الاستحمام)",
-        steps: [
-          "بلّلي الجسم وخذي كمية صغيرة من المقشّر.",
-          "دلّكي البشرة الرطبة بحركات دائرية صغيرة وبرفق.",
-          "اشطفي الحبيبات بالماء وأغلقي العبوة."
-        ],
-        note: "هذا المقشّر مخصّص للجسم فقط، ويمكن وضع اللوشن المرطّب مباشرة بعد التجفيف."
-      },
-      {
         id: "vit-c", category: "face", catLabel: "العناية بالبشرة • 30 مل",
         name: "سيروم فيتامين C والكولاجين",
         subtitle: "سيروم خفيف للبشرة الباهتة يحتوي على 7% فيتامين C و1% كولاجين متحلّل لإشراقة فورية وتوحيد اللون.",
         usd: 24, oldUsd: 29, rating: "4.9", badge: "الأكثر مبيعاً", hot: true,
-        img: "https://i.postimg.cc/xjGNwq2b/IMG-9a684b2c-299d-4a0a-82a5-86422bacc5aa.jpg",
+        img: "https://i.postimg.cc/y6h3MWHg/IMG-a34f14fa-b7ec-4b93-885b-51af9ced2068.jpg",
         acc1Title: "ملاحظات التركيبة وأبرز المكوّنات",
         specs: [
           { k: "احتياجات البشرة", v: "البهتان وقلة الإشراقة" },
@@ -685,11 +666,31 @@
         note: "احفظي القطّارة نظيفة دون ملامسة طرفها للبشرة مباشرة، وأغلقي العبوة جيداً."
       },
       {
+        id: "greentea-scrub", category: "body", catLabel: "العناية بالجسم • 250 غ",
+        name: "مقشّر الجسم بالشاي الأخضر والألوفيرا",
+        subtitle: "رائحة منعشة تستحضر أوراق الشاي، مع بلورات سكر خضراء وزيت اللوز الحلو ومستخلصَي الشاي الأخضر والألوفيرا.",
+        usd: 17, oldUsd: 21, rating: "4.8", badge: "انتعاش عشبي", hot: false,
+        img: "https://i.postimg.cc/xjGNwq2b/IMG-9a684b2c-299d-4a0a-82a5-86422bacc5aa.jpg",
+        acc1Title: "الرائحة والقوام وأبرز المكوّنات",
+        specs: [
+          { k: "العائلة العطرية", v: "عشبي منعش (انتعاش أوراق الشاي)" },
+          { k: "القوام", v: "يبدو السكر الأخضر متماسكاً في العبوة، وتتفرّق بلوراته مع الماء والتدليك الخفيف." },
+          { k: "أبرز المكوّنات", v: "حبيبات السكر • مستخلص الشاي الأخضر • الألوفيرا • زيت اللوز الحلو" }
+        ],
+        acc2Title: "روتين العناية بالجسم (أثناء الاستحمام)",
+        steps: [
+          "بلّلي الجسم وخذي كمية صغيرة من المقشّر.",
+          "دلّكي البشرة الرطبة بحركات دائرية صغيرة وبرفق.",
+          "اشطفي الحبيبات بالماء وأغلقي العبوة."
+        ],
+        note: "هذا المقشّر مخصّص للجسم فقط، ويمكن وضع اللوشن المرطّب مباشرة بعد التجفيف."
+      },
+      {
         id: "coffee-scrub", category: "body", catLabel: "العناية بالجسم • 250 غ",
         name: "مقشّر الجسم بقهوة أرابيكا",
         subtitle: "تفوح رائحة البنّ المحمّص فور فتح العبوة، ببلورات سكر طبيعية ومستخلص حبوب البن وزيت اللوز الحلو لنعومة حريرية.",
         usd: 17, oldUsd: 21, rating: "5.0", badge: "مقشّر القهوة", hot: true,
-        img: "https://i.postimg.cc/y6h3MWHg/IMG-a34f14fa-b7ec-4b93-885b-51af9ced2068.jpg",
+        img: "https://i.postimg.cc/2jdLs3DW/IMG-bc766dbc-2c65-45a8-95f3-05f7d0eba8fc.jpg",
         acc1Title: "الرائحة والقوام وأبرز المكوّنات",
         specs: [
           { k: "العائلة العطرية", v: "دافئ ومحمّص (رائحة البنّ المحمّص)" },
