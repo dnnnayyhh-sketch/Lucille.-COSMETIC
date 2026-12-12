@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lucille. COSMETIC | لوسيل للعناية بالبشرة والجسم — سوريا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #F2EFE9;
+      --card: #FFFFFF;
+      --ink: #121214;
+      --ink-soft: #636066;
+      --sage: #4B634E;
+      --sage-soft: rgba(75, 99, 78, 0.1);
+      --gold: #C49A5C;
+      --border: rgba(18, 18, 20, 0.085);
+      --glass: rgba(250, 249, 246, 0.84);
+      --success: #21805B;
+      --danger: #C93B4E;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --shadow-sm: 0 6px 24px rgba(18, 18, 20, 0.045);
+      --shadow-md: 0 18px 46px rgba(18, 18, 20, 0.085);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55;
+      overflow-x: hidden; padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+    body.preloading { overflow: hidden; height: 100dvh; }
+
+    /* ==================== CINEMATIC PRELOADER ==================== */
+    #preloader {
+      position: fixed; inset: 0; z-index: 9999; background: #FAF9F6;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity 0.75s var(--ease), visibility 0.75s;
+    }
+    #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .pre-logo {
+      font-family: 'Playfair Display', serif; font-size: 3.1rem; font-weight: 700;
+      color: var(--ink); letter-spacing: -0.02em;
+      animation: fadeUp 0.8s var(--ease) forwards;
+    }
+    .pre-logo span { color: var(--sage); }
+    .pre-sub { font-size: 0.72rem; letter-spacing: 0.36em; color: var(--ink-soft); margin-top: 2px; }
+    .pre-bar { width: 130px; height: 2px; background: var(--surface); margin-top: 20px; overflow: hidden; border-radius: 99px; }
+    .pre-bar i { display: block; height: 100%; width: 0%; background: var(--ink); animation: pLoad 1.15s var(--ease) forwards; }
+    @keyframes pLoad { to { width: 100%; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==================== TOP STRIP & STICKY HEADER ==================== */
+    .top-strip {
+      background: var(--ink); color: #FAF9F6; font-size: 0.74rem; font-weight: 500;
+      padding: 8px 14px; text-align: center; letter-spacing: 0.01em;
+    }
+    .top-strip b { color: #E8C996; }
+
+    .header {
+      position: sticky; top: 0; z-index: 60;
+      background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1; }
+    .brand-main { font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-main span { color: var(--sage); }
+    .brand-sub { font-size: 0.58rem; letter-spacing: 0.28em; color: var(--ink-soft); margin-top: 2px; }
+
+    .h-actions { display: flex; align-items: center; gap: 8px; }
+    .curr-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--ink);
+      height: 36px; padding: 0 12px; border-radius: 999px; font-family: inherit;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer; transition: 0.25s;
+    }
+    .curr-btn:hover { border-color: var(--ink); }
+    .icon-btn {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      color: var(--ink); width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center; cursor: pointer; transition: 0.25s;
+    }
+    .icon-btn:hover { border-color: var(--ink); }
+    .badge {
+      position: absolute; top: -3px; left: -3px; background: var(--ink); color: #FFF;
+      min-width: 19px; height: 19px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      display: grid; place-items: center; padding: 0 4px; transition: transform 0.25s var(--ease);
+    }
+    .badge.bump { transform: scale(1.38); }
+
+    /* ==================== CONTAINER & DUAL EDITORIAL HERO ==================== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 18px 16px 32px; }
+
+    .dual-hero { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+    @media (min-width: 720px) { .dual-hero { grid-template-columns: 1fr 1fr; gap: 18px; } }
+
+    .hero-tile {
+      position: relative; border-radius: 26px; overflow: hidden; min-height: 290px;
+      display: flex; align-items: flex-end; text-decoration: none; color: #FFF;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-tile img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.9s var(--ease);
+    }
+    .hero-tile:hover img { transform: scale(1.06); }
+    .hero-tile::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(18,18,20,0.06) 35%, rgba(18,18,20,0.82) 100%);
+    }
+    .tile-body {
+      position: relative; z-index: 2; padding: 22px 20px; width: 100%;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    }
+    .tile-title { font-size: 1.65rem; font-weight: 900; line-height: 1.15; margin-bottom: 4px; }
+    .tile-sub { font-size: 0.82rem; color: rgba(255,255,255,0.88); }
+    .tile-arrow {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.55); background: rgba(255,255,255,0.14);
+      backdrop-filter: blur(8px); display: grid; place-items: center; font-size: 1.05rem;
+    }
+
+    /* ==================== FORMULA MARQUEE & ATLAS ==================== */
+    .marquee-wrap {
+      overflow: hidden; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 0; margin-bottom: 18px; box-shadow: var(--shadow-sm);
+    }
+    .marquee-track { display: flex; gap: 28px; width: max-content; animation: mScroll 24s linear infinite; }
+    .marquee-item { font-size: 0.79rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .marquee-item i { color: var(--sage); font-style: normal; }
+    @keyframes mScroll { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
+
+    .atlas-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 18px; margin-bottom: 24px; box-shadow: var(--shadow-sm);
+    }
+    .atlas-kicker { font-size: 0.72rem; font-weight: 800; color: var(--sage); margin-bottom: 2px; }
+    .atlas-title { font-size: 1.18rem; font-weight: 900; margin-bottom: 12px; }
+    .atlas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    @media (min-width: 640px) { .atlas-grid { grid-template-columns: repeat(4, 1fr); } }
+    .atlas-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
+      padding: 12px 10px; text-align: center; font-size: 0.77rem; font-weight: 800;
+    }
+    .atlas-item span { display: block; font-size: 1.3rem; margin-bottom: 4px; }
+        /* ==================== CATALOG & LUXURY PRODUCT CARDS ==================== */
+    .sec-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+    .sec-title { font-size: 1.4rem; font-weight: 900; }
+    .sec-sub { font-size: 0.8rem; color: var(--ink-soft); }
+
+    .pills { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--card); border: 1px solid var(--border); color: var(--ink-soft);
+      padding: 7px 16px; border-radius: 999px; font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.25s;
+    }
+    .pill.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+
+    .p-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 28px;
+      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+    }
+    .p-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(75,99,78,0.3); }
+
+    .p-media {
+      position: relative; aspect-ratio: 4 / 3.4; background: #F4F2EE;
+      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 14px;
+    }
+    .p-media img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      transition: transform 0.7s var(--ease);
+    }
+    .p-card:hover .p-media img { transform: scale(1.06); }
+
+    .p-vegan {
+      position: absolute; top: 13px; right: 13px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      color: var(--sage); padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
+      border: 1px solid rgba(75,99,78,0.18);
+    }
+    .p-stock {
+      position: absolute; bottom: 12px; right: 13px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      color: var(--success); padding: 3px 10px; border-radius: 999px; font-size: 0.69rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .p-stock i { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; }
+    .p-vol-chip {
+      position: absolute; top: 13px; left: 13px;
+      background: rgba(18,18,20,0.8); color: #FFF;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    }
+
+    .p-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+    .p-cat-lbl { font-size: 0.72rem; color: var(--sage); font-weight: 800; margin-bottom: 3px; }
+    .p-title { font-size: 1.15rem; font-weight: 900; line-height: 1.25; margin-bottom: 6px; }
+    .p-short { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.55; }
+
+    /* Price & Direct Add Row */
+    .p-buy-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
+      padding: 10px 12px; margin-bottom: 14px;
+    }
+    .p-price-box { display: flex; flex-direction: column; line-height: 1.15; }
+    .p-price { font-size: 1.12rem; font-weight: 900; color: var(--ink); }
+    .p-price-sub { font-size: 0.68rem; color: var(--ink-soft); font-weight: 600; }
+    .btn-add {
+      background: var(--ink); color: #FFF; border: none; padding: 11px 18px; border-radius: 13px;
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+      transition: transform 0.2s var(--ease), background 0.25s;
+    }
+    .btn-add:hover { background: var(--sage); }
+    .btn-add:active { transform: scale(0.95); }
+
+    /* ==================== SMOOTH COLLAPSIBLE ACCORDIONS UNDER EACH PRODUCT ==================== */
+    .acc-list { border-top: 1px solid var(--border); margin-top: auto; }
+    .acc-item { border-bottom: 1px solid var(--border); }
+    .acc-item:last-child { border-bottom: none; }
+
+    .acc-trigger {
+      width: 100%; background: none; border: none; padding: 12px 2px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; color: var(--ink);
+      cursor: pointer; text-align: right;
+    }
+    .acc-plus {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--bg);
+      display: grid; place-items: center; font-size: 1rem; font-weight: 700; color: var(--ink-soft);
+      transition: transform 0.35s var(--ease), background 0.25s, color 0.25s; flex-shrink: 0;
+    }
+    .acc-item.open .acc-plus { transform: rotate(45deg); background: var(--ink); color: #FFF; }
+
+    .acc-panel {
+      display: grid; grid-template-rows: 0fr;
+      transition: grid-template-rows 0.38s var(--ease);
+    }
+    .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+    .acc-inner { overflow: hidden; }
+    .acc-content { padding: 2px 2px 14px; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
+
+    .spec-row {
+      display: grid; grid-template-columns: 92px 1fr; gap: 8px;
+      padding: 6px 0; border-bottom: 1px dashed var(--border);
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-k { font-weight: 800; color: var(--ink); font-size: 0.77rem; }
+    .spec-v { color: var(--ink-soft); font-size: 0.78rem; }
+
+    .step-row { display: flex; gap: 10px; padding: 5px 0; align-items: flex-start; }
+    .step-num {
+      font-size: 0.72rem; font-weight: 900; color: var(--sage); background: var(--sage-soft);
+      padding: 2px 7px; border-radius: 7px; flex-shrink: 0; margin-top: 2px;
+    }
+    .note-box {
+      background: var(--bg); border-right: 3px solid var(--sage); border-radius: 8px;
+      padding: 8px 10px; margin-top: 8px; font-size: 0.76rem; color: var(--ink);
+    }
+
+    /* ==================== REVIEWS & DRAWER ==================== */
+    .reviews-sec { margin-top: 28px; }
+    .rev-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .rev-scroll::-webkit-scrollbar { display: none; }
+    .rev-card {
+      min-width: 265px; max-width: 290px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 15px; box-shadow: var(--shadow-sm);
+    }
+    .rev-stars { color: #D99B26; font-size: 0.85rem; margin-bottom: 5px; }
+    .rev-text { font-size: 0.8rem; color: var(--ink); margin-bottom: 8px; }
+    .rev-meta { font-size: 0.72rem; color: var(--ink-soft); font-weight: 700; }
+
+    .backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(18,18,20,0.56);
+      backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%);
+      width: 100%; max-width: 540px; max-height: 92dvh; background: var(--bg);
+      border-radius: 28px 28px 0 0; z-index: 110; display: flex; flex-direction: column;
+      transition: transform 0.45s var(--ease); overflow: hidden;
+    }
+    .drawer.open { transform: translateX(-50%) translateY(0); }
+    .drawer-head { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .drawer-scroll { overflow-y: auto; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); flex: 1; }
+
+    .cart-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 10px; display: flex; align-items: center; gap: 10px; margin-bottom: 9px;
+    }
+    .cart-item img { width: 54px; height: 54px; border-radius: 11px; object-fit: contain; background: var(--surface); padding: 3px; }
+    .ci-info { flex: 1; min-width: 0; }
+    .ci-name { font-size: 0.84rem; font-weight: 800; }
+    .ci-price { font-size: 0.8rem; color: var(--sage); font-weight: 800; }
+    .qty-box { display: flex; align-items: center; gap: 5px; background: var(--bg); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
+    .qty-btn { width: 25px; height: 25px; border: none; background: var(--card); border-radius: 7px; font-weight: 800; cursor: pointer; }
+
+    .block { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
+    .block-h { font-size: 0.86rem; font-weight: 800; margin-bottom: 9px; }
+    .f-group { margin-bottom: 9px; }
+    .f-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+    .f-input, .f-select {
+      width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 600; outline: none;
+    }
+    .coupon-row { display: flex; gap: 8px; }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pay-opt {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 13px;
+      padding: 10px; text-align: center; cursor: pointer; font-size: 0.77rem; font-weight: 800;
+    }
+    .pay-opt.active { background: var(--sage-soft); border-color: var(--sage); color: var(--ink); }
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.83rem; color: var(--ink-soft); margin-bottom: 6px; font-weight: 600; }
+    .sum-row.total { border-top: 1px solid var(--border); padding-top: 9px; margin-top: 7px; font-size: 1rem; font-weight: 900; color: var(--ink); }
+    .btn-wa {
+      width: 100%; background: linear-gradient(135deg, #25D366, #16A34A); color: #FFF;
+      border: none; padding: 14px; border-radius: 16px; font-family: inherit; font-size: 0.92rem;
+      font-weight: 900; cursor: pointer; box-shadow: 0 10px 24px rgba(37,211,102,0.28);
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 85;
+      background: rgba(250, 249, 246, 0.95); backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--ink-soft); font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--ink); }
+
+    .toast {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-16px);
+      background: var(--ink); color: #FFF; padding: 9px 18px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: 0.3s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body class="preloading">
+
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="pre-logo">Lucille<span>.</span></div>
+    <div class="pre-sub">COSMETIC • SYRIA</div>
+    <div class="pre-bar"><i></i></div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="top-strip">
+    ✦ المنصة الرسمية لـ Lucille Cosmetic في سوريا • <b>تعمل بدون VPN</b> • كود الخصم <b>LUCILLE9</b>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-main">Lucille<span>.</span></span>
+        <span class="brand-sub">COSMETIC • VEGAN LAB</span>
+      </a>
+      <div class="h-actions">
+        <button class="curr-btn" id="currBtn" onclick="toggleCurrency()">العملة: ل.س</button>
+        <button class="icon-btn" onclick="openDrawer()" aria-label="السلة">
+          🛍️ <span class="badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- DUAL EDITORIAL HERO (REAL LUCILLE STUDIO IMAGES) -->
+    <section class="dual-hero">
+      <a href="#catalog" class="hero-tile" onclick="setCat('face')">
+        <img src="https://www.lucillecosmetic.com/cdn/shop/files/lucille-anayuz-skin-studio-20261123.webp?v=1795435052&width=800" alt="العناية بالبشرة - لوسيل" />
+        <div class="tile-body">
+          <div>
+            <h1 class="tile-title">العناية بالبشرة</h1>
+            <p class="tile-sub">سيرومات وغسولات للوجه بتركيبات نباتية لطيفة</p>
+          </div>
+          <span class="tile-arrow">↖</span>
+        </div>
+      </a>
+
+      <a href="#catalog" class="hero-tile" onclick="setCat('body')">
+        <img src="https://www.lucillecosmetic.com/cdn/shop/files/lucille-anayuz-body-studio-20261123.webp?v=1795435052&width=800" alt="العناية بالجسم - لوسيل" />
+        <div class="tile-body">
+          <div>
+            <h2 class="tile-title">العناية بالجسم</h2>
+            <p class="tile-sub">مقشّرات بالسكر الطبيعي وزيت اللوز الحلو</p>
+          </div>
+          <span class="tile-arrow">↖</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- LUXURY MARQUEE -->
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <div class="marquee-item"><i>✦</i> تركيبات نباتية 100%</div>
+        <div class="marquee-item"><i>✦</i> خالٍ من SLS والمواد القاسية</div>
+        <div class="marquee-item"><i>✦</i> شحن سريع لكل المحافظات السورية</div>
+        <div class="marquee-item"><i>✦</i> فحص الطلب قبل الاستلام</div>
+        <div class="marquee-item"><i>✦</i> تركيبات نباتية 100%</div>
+        <div class="marquee-item"><i>✦</i> خالٍ من SLS والمواد القاسية</div>
+        <div class="marquee-item"><i>✦</i> شحن سريع لكل المحافظات السورية</div>
+        <div class="marquee-item"><i>✦</i> فحص الطلب قبل الاستلام</div>
+      </div>
+    </div>
+
+    <!-- FORMULA ATLAS -->
+    <section class="atlas-box" id="atlas">
+      <div class="atlas-kicker">🌿 نهجنا في التركيبات النباتية</div>
+      <h2 class="atlas-title">دليل تركيبات لوسيل</h2>
+      <div class="atlas-grid">
+        <div class="atlas-item"><span>🌿</span>تركيبة نباتية 100%</div>
+        <div class="atlas-item"><span>💧</span>خالٍ من SLS</div>
+        <div class="atlas-item"><span>👁️</span>مختبر عينياً وجلدياً</div>
+        <div class="atlas-item"><span>✨</span>بلورات سكر طبيعية</div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS CATALOG WITH INLINE ACCORDIONS -->
+    <section id="catalog">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">مختارات لوسيل</h2>
+          <p class="sec-sub">افتحي القوائم المنسدلة تحت كل منتج للاطلاع على التركيبة والروتين والأسئلة الشائعة</p>
+        </div>
+        <div class="pills" id="catPills"></div>
+      </div>
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <!-- REAL CUSTOMER REVIEWS -->
+    <section class="reviews-sec">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">آراء عميلات لوسيل</h2>
+          <p class="sec-sub">تقييمات حقيقية من مستخدمات منتجات لوسيل</p>
+        </div>
+      </div>
+      <div class="rev-scroll">
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"خلال أسابيع قليلة غيّر سيروم فيتامين C البهتان في بشرتي تماماً، صارت أكثر إشراقاً وحيوية حتى بدون مكياج."</p>
+          <div class="rev-meta">Hande U. • سيروم فيتامين C والكولاجين</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"مقشر القهوة رائع، رائحة البن المحمّص حقيقية وتخلي البشرة متل الحرير من أول استخدام."</p>
+          <div class="rev-meta">Pınar Y. • مقشر الجسم بقهوة أرابيكا</div>
+        </div>
+        <div class="rev-card">
+          <div class="rev-stars">★★★★★</div>
+          <p class="rev-text">"مقشر الشاي الأخضر والألوفيرا يهدّئ البشرة الحساسة جداً ورائحته عشبية منعشة بدون أي تهيّج."</p>
+          <div class="rev-meta">Burcu H. • مقشر الشاي الأخضر والألوفيرا</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CART & SYRIAN CHECKOUT DRAWER -->
+  <div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3 style="font-weight:900; font-size:1.02rem;">سلة Lucille Cosmetic</h3>
+      <button class="icon-btn" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-scroll">
+      <div id="cartList"></div>
+
+      <div id="checkoutBox">
+        <div class="block">
+          <div class="block-h">🎟️ كود الخصم (جرّبي LUCILLE9)</div>
+          <div class="coupon-row">
+            <input type="text" id="couponInput" class="f-input" placeholder="أدخلي LUCILLE9..." />
+            <button class="btn-add" style="padding:0 16px;" onclick="applyCoupon()">تطبيق</button>
+          </div>
+          <div id="couponMsg" style="font-size:0.75rem; margin-top:6px; font-weight:700;"></div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">📍 بيانات التوصيل في سوريا</div>
+          <div class="f-group"><label class="f-label">الاسم الكامل</label><input type="text" id="cName" class="f-input" placeholder="الاسم والكنية" /></div>
+          <div class="f-group"><label class="f-label">رقم الموبايل السوري</label><input type="tel" id="cPhone" class="f-input" placeholder="09xxxxxxxx" dir="ltr" style="text-align:right;" /></div>
+          <div class="f-group"><label class="f-label">المحافظة</label><select id="cGov" class="f-select" onchange="renderCart()"></select></div>
+          <div class="f-group"><label class="f-label">العنوان بالتفصيل</label><input type="text" id="cAddr" class="f-input" placeholder="المنطقة، الشارع، أقرب معلم" /></div>
+        </div>
+
+        <div class="block">
+          <div class="block-h">💳 طريقة الدفع</div>
+          <div class="pay-grid">
+            <div class="pay-opt active" id="payCod" onclick="setPay('cod')">💵 نقداً عند الاستلام</div>
+            <div class="pay-opt" id="paySham" onclick="setPay('sham')">📱 شام كاش / سيريتل كاش</div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="sum-row"><span>المجموع الفرعي</span><span id="sumSub">0</span></div>
+          <div class="sum-row" id="discRow" style="display:none; color:var(--success);"><span>خصم كود LUCILLE9</span><span id="sumDisc">0</span></div>
+          <div class="sum-row"><span id="sumShipLbl">أجور التوصيل</span><span id="sumShip">0</span></div>
+          <div class="sum-row total"><span>الإجمالي النهائي</span><span id="sumTotal">0</span></div>
+        </div>
+
+        <button class="btn-wa" onclick="sendWhatsApp()">💬 تأكيد وإرسال الطلب عبر واتساب</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BOTTOM APP NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>الرئيسية</button>
+    <button class="nav-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})"><span>🧴</span>منتجات</button>
+    <button class="nav-btn" onclick="document.getElementById('atlas').scrollIntoView({behavior:'smooth'})"><span>🌿</span>التركيبات</button>
+    <button class="nav-btn" onclick="openDrawer()"><span>🛍️</span>السلة (<b id="navCount">0</b>)</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+                                   <script>
+    const WHATSAPP_NUM = "963992761156";
+    const USD_RATE = 13500;
+    const FREE_SHIP_USD = 60;
+
+    const GOVS = [
+      { name: "دمشق", usd: 2 },
+      { name: "ريف دمشق", usd: 3 },
+      { name: "حلب", usd: 4 },
+      { name: "حمص", usd: 3.5 },
+      { name: "حماة", usd: 3.5 },
+      { name: "اللاذقية", usd: 4 },
+      { name: "طرطوس", usd: 4 },
+      { name: "السويداء", usd: 3.5 },
+      { name: "درعا", usd: 3.5 }
+    ];
+
+    const CATS = [
+      { id: "all", label: "الكل (4)" },
+      { id: "face", label: "العناية بالبشرة" },
+      { id: "body", label: "العناية بالجسم" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "vit-c", cat: "face", catLabel: "العناية بالبشرة",
+        name: "سيروم فيتامين C والكولاجين",
+        vol: "30 مل", stock: "185 متوفر في المخزون", usd: 24,
+        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-s-vc-front.webp?v=1795182394&width=460",
+        shortDesc: "سيروم خفيف للبشرة الباهتة يحتوي على 7% من فيتامين C و1% من الكولاجين المتحلّل. صباحاً، وزّعي قطرتين أو ثلاثاً على الوجه والرقبة قبل المرطّب.",
+        acc1Title: "ملاحظات التركيبة وأبرز المكوّنات",
+        specs: [
+          { k: "احتياجات البشرة", v: "البهتان وقلة الإشراقة" },
+          { k: "القوام", v: "قطرات خفيفة تنساب من أطراف الأصابع على الوجه والرقبة." },
+          { k: "أبرز المكوّنات", v: "7% فيتامين C • 1% كولاجين متحلّل • تركيبة نباتية 100%" }
+        ],
+        acc2Title: "روتين الاستخدام (غسول ← سيروم ← مرطّب ← واقي شمس)",
+        steps: [
+          "ابدئي صباحاً على بشرة نظيفة.",
+          "ضعي قطرتين أو ثلاثاً على أطراف أصابعك ووزّعيها برفق على الوجه والرقبة.",
+          "ضعي المرطّب ثم واقي الشمس لإتمام روتين الصباح."
+        ],
+        note: "احفظي القطّارة نظيفة دون ملامسة طرفها للبشرة مباشرة، وأغلقي العبوة جيداً بعد الاستخدام.",
+        faq: "كم قطرة تكفي؟ قطرتان إلى ثلاث صباحاً تكفي للوجه والرقبة وتمنح إشراقة ملحوظة وملمساً ناعماً مع الاستخدام المنتظم."
+      },
+      {
+        id: "greentea-scrub", cat: "body", catLabel: "العناية بالجسم",
+        name: "مقشّر الجسم بالشاي الأخضر والألوفيرا",
+        vol: "250 غ", stock: "199 متوفر في المخزون", usd: 17,
+        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-scrub-yesil-cay-aloe-front.webp?v=1795182519&width=460",
+        shortDesc: "رائحة منعشة تستحضر أوراق الشاي، مع بلورات سكر خضراء وزيت اللوز الحلو. وتضم التركيبة مستخلصَي الشاي الأخضر والألوفيرا.",
+        acc1Title: "الرائحة والقوام وأبرز المكوّنات",
+        specs: [
+          { k: "العائلة العطرية", v: "عشبي منعش (انتعاش أوراق الشاي)" },
+          { k: "القوام", v: "يبدو السكر الأخضر متماسكاً في العبوة، وتتفرّق بلوراته مع الماء والتدليك الخفيف." },
+          { k: "أبرز المكوّنات", v: "حبيبات السكر • مستخلص الشاي الأخضر • مستخلص الألوفيرا • زيت اللوز الحلو" }
+        ],
+        acc2Title: "روتين العناية بالجسم (أثناء الاستحمام)",
+        steps: [
+          "بلّلي الجسم وخذي كمية صغيرة من المقشّر.",
+          "دلّكي البشرة الرطبة بحركات دائرية صغيرة وبرفق.",
+          "اشطفي الحبيبات بالماء وأغلقي العبوة."
+        ],
+        note: "ملاحظة عند الاستعمال: هذا المقشّر مخصّص للجسم. اتبعي تعليمات العبوة لمعرفة عدد مرات الاستخدام.",
+        faq: "هل يمكنني وضع اللوشن بعد المقشّر؟ نعم، اشطفي الحبيبات جيداً وجفّفي جسمك برفق ثم وزّعي لوشن الجسم المفضّل لديكِ."
+      },
+      {
+        id: "coffee-scrub", cat: "body", catLabel: "العناية بالجسم",
+        name: "مقشّر الجسم بقهوة أرابيكا",
+        vol: "250 غ", stock: "196 متوفر في المخزون", usd: 17,
+        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-scrub-kahve-front.webp?v=1795182496&width=460",
+        shortDesc: "عند فتح العبوة تفوح رائحة البنّ المحمّص. تمنح بلورات السكر المقشّر البني الداكن قوامه الحبيبي، وتضم التركيبة مستخلص حبوب البن وزيت اللوز الحلو.",
+        acc1Title: "الرائحة والقوام وأبرز المكوّنات",
+        specs: [
+          { k: "العائلة العطرية", v: "دافئ ومحمّص (رائحة البنّ المحمّص)" },
+          { k: "القوام", v: "يمكنك تحسّس حبيبات السكر بأطراف أصابعك في المقشّر البني الداكن، تتفرّق عند تدليكها على بشرة رطبة." },
+          { k: "أبرز المكوّنات", v: "حبيبات السكر • مستخلص حبوب البن • زيت اللوز الحلو" }
+        ],
+        acc2Title: "روتين العناية بالجسم (أثناء الاستحمام)",
+        steps: [
+          "بلّلي الجسم وخذي كمية صغيرة من المقشّر.",
+          "دلّكي البشرة الرطبة بحركات دائرية صغيرة وبرفق.",
+          "اشطفي الحبيبات بالماء وأغلقي العبوة."
+        ],
+        note: "ملاحظة عند الاستعمال: المقشّر جاهز للاستخدام المباشر ومخصّص لبشرة الجسم فقط.",
+        faq: "هل القوام الحبيبي من القهوة أم السكر؟ يأتي القوام المقشّر من بلورات السكر الطبيعية، مدعّماً بمستخلص حبوب البن وزيت اللوز الحلو."
+      },
+      {
+        id: "face-gel", cat: "face", catLabel: "العناية بالبشرة",
+        name: "جل تنظيف الوجه للبشرة الجافة والمختلطة",
+        vol: "200 مل", stock: "متوفر في المخزون", usd: 20,
+        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-c-dry-front.webp?v=1795182282&width=460",
+        shortDesc: "جل لتنظيف البشرة الجافة والمختلطة، خصوصاً إذا شعرتِ بجفاف الوجنتين بعد الغسل مع بقاء الجبهة والأنف دهنيّين. يُكوّن رغوة على البشرة المبلّلة تساعد على إزالة الشوائب وبقايا المكياج.",
+        acc1Title: "ملاحظات التركيبة وأبرز المكوّنات",
+        specs: [
+          { k: "احتياجات البشرة", v: "وجنتان تميلان إلى الجفاف وبشرة مختلطة" },
+          { k: "القوام", v: "جل يرغي بين الأصابع المبللة ثم يُشطف بالماء." },
+          { k: "أبرز المكوّنات", v: "فيتامين A • فيتامين E • كولاجين متحلّل • خالٍ من SLS" }
+        ],
+        acc2Title: "روتين التنظيف (بلّلي ← غسول ← اشطفي ← رطّبي)",
+        steps: [
+          "بلّلي الوجه واليدين بماء فاتر.",
+          "دلّكي الجل بأطراف الأصابع بلمسات خفيفة على الوجنتين الجافتين.",
+          "اشطفي جيداً، وجفّفي بالتربيت ثم ضعي المرطّب."
+        ],
+        note: "اختاري الغسول بحسب إحساس وجنتيكِ؛ هذه التركيبة تمنع الشد والجفاف بعد الغسل.",
+        faq: "هل يُستخدم على بشرة جافة أم مبللة؟ بلّلي وجهك أولاً بماء فاتر، ثم رغّي الجل بين أصابعك ودلّكي بلطف واشطفي."
+      }
+    ];
+
+    let currency = "SYP";
+    let activeCat = "all";
+    let cart = [];
+    let payMethod = "cod";
+    let discountUsd = 0;
+
+    function fmt(usd) {
+      if (currency === "USD") return `$${Number(usd).toFixed(usd % 1 ? 1 : 0)}`;
+      const syp = Math.round((usd * USD_RATE) / 1000) * 1000;
+      return syp.toLocaleString("en-US") + " ل.س";
+    }
+
+    let tmr;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function toggleCurrency() {
+      currency = currency === "SYP" ? "USD" : "SYP";
+      document.getElementById("currBtn").textContent = currency === "SYP" ? "العملة: ل.س" : "العملة: $";
+      populateGovs(); renderProducts(); renderCart();
+    }
+
+    function setCat(c) { activeCat = c; renderFilters(); renderProducts(); }
+
+    function renderFilters() {
+      document.getElementById("catPills").innerHTML = CATS.map(c =>
+        `<button class="pill ${activeCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">${c.label}</button>`
+      ).join("");
+    }
+
+    function toggleAcc(btn) {
+      const item = btn.closest(".acc-item");
+      const list = item.closest(".acc-list");
+      const wasOpen = item.classList.contains("open");
+      list.querySelectorAll(".acc-item").forEach(i => i.classList.remove("open"));
+      if (!wasOpen) item.classList.add("open");
+    }
+
+    function renderProducts() {
+      const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
+      document.getElementById("productsGrid").innerHTML = list.map(p => `
+        <article class="p-card">
+          <div class="p-media">
+            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <span class="p-vegan">🌿 تركيبة نباتية</span>
+            <span class="p-vol-chip">${p.vol}</span>
+            <span class="p-stock"><i></i>${p.stock}</span>
+          </div>
+          <div class="p-body">
+            <div class="p-cat-lbl">${p.catLabel}</div>
+            <h3 class="p-title">${p.name}</h3>
+            <p class="p-short">${p.shortDesc}</p>
+
+            <div class="p-buy-row">
+              <div class="p-price-box">
+                <span class="p-price">${fmt(p.usd)}</span>
+                <span class="p-price-sub">شامل الفحص قبل الاستلام</span>
+              </div>
+              <button type="button" class="btn-add" onclick="addCart('${p.id}')">+ أضيفي للسلة</button>
+            </div>
+
+            <div class="acc-list">
+              <div class="acc-item">
+                <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
+                  <span>${p.acc1Title}</span><span class="acc-plus">+</span>
+                </button>
+                <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+                  ${p.specs.map(s => `<div class="spec-row"><span class="spec-k">${s.k}</span><span class="spec-v">${s.v}</span></div>`).join("")}
+                </div></div></div>
+              </div>
+
+              <div class="acc-item">
+                <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
+                  <span>${p.acc2Title}</span><span class="acc-plus">+</span>
+                </button>
+                <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+                  ${p.steps.map((st, idx) => `<div class="step-row"><span class="step-num">0${idx + 1}</span><span>${st}</span></div>`).join("")}
+                  <div class="note-box">${p.note}</div>
+                </div></div></div>
+              </div>
+
+              <div class="acc-item">
+                <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
+                  <span>أسئلة حول المنتج وتفاصيل الخصم</span><span class="acc-plus">+</span>
+                </button>
+                <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
+                  <p style="margin-bottom:8px;">${p.faq}</p>
+                  <div class="note-box">🎟️ استخدمي كود <strong>LUCILLE9</strong> داخل السلة للحصول على خصم فوري على طلبك.</div>
+                </div></div></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const ex = cart.find(i => i.id === id);
+      if (ex) ex.qty++;
+      else cart.push({ id: p.id, name: p.name, vol: p.vol, usd: p.usd, img: p.img, qty: 1 });
+      const b = document.getElementById("cartBadge");
+      b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+      setTimeout(() => b.classList.remove("bump"), 280);
+      renderCart();
+      toast(`تمت إضافة "${p.name}" للسلة ✨`);
+    }
+
+    function chgQty(id, d) {
+      const it = cart.find(i => i.id === id);
+      if (!it) return;
+      it.qty += d;
+      if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
+      renderCart();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const msg = document.getElementById("couponMsg");
+      if (code === "LUCILLE9") {
+        discountUsd = 4;
+        msg.style.color = "var(--success)";
+        msg.textContent = "✓ تم تطبيق خصم LUCILLE9 بنجاح!";
+      } else {
+        discountUsd = 0;
+        msg.style.color = "var(--danger)";
+        msg.textContent = "الكود غير صحيح — جرّبي كود LUCILLE9";
+      }
+      renderCart();
+    }
+
+    function populateGovs() {
+      const sel = document.getElementById("cGov");
+      const prev = sel.value || GOVS[0].name;
+      sel.innerHTML = GOVS.map(g => `<option value="${g.name}" ${g.name === prev ? 'selected' : ''}>${g.name} — ${fmt(g.usd)}</option>`).join("");
+    }
+
+    function renderCart() {
+      const cnt = cart.reduce((s, i) => s + i.qty, 0);
+      const sub = cart.reduce((s, i) => s + (i.usd * i.qty), 0);
+      document.getElementById("cartBadge").textContent = cnt;
+      document.getElementById("navCount").textContent = cnt;
+
+      const listEl = document.getElementById("cartList");
+      const box = document.getElementById("checkoutBox");
+      if (!cart.length) {
+        listEl.innerHTML = `<div style="text-align:center;padding:34px 12px;color:var(--ink-soft);">🛍️ سلتك فارغة حالياً، اختاري منتجاتك من تشكيلة لوسيل.</div>`;
+        box.style.display = "none";
+        return;
+      }
+      box.style.display = "block";
+      listEl.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <img src="${i.img}" alt="${i.name}" />
+          <div class="ci-info">
+            <div class="ci-name">${i.name} (${i.vol})</div>
+            <div class="ci-price">${fmt(i.usd * i.qty)}</div>
+          </div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="chgQty('${i.id}',1)">+</button>
+            <span style="font-size:0.82rem;font-weight:800;min-width:16px;text-align:center;">${i.qty}</span>
+            <button class="qty-btn" onclick="chgQty('${i.id}',-1)">${i.qty === 1 ? '×' : '−'}</button>
+          </div>
+        </div>
+      `).join("");
+
+      const govName = document.getElementById("cGov").value || GOVS[0].name;
+      const gov = GOVS.find(g => g.name === govName) || GOVS[0];
+      const ship = sub >= FREE_SHIP_USD ? 0 : gov.usd;
+      const effDisc = Math.min(discountUsd, sub);
+
+      document.getElementById("sumSub").textContent = fmt(sub);
+      document.getElementById("discRow").style.display = effDisc > 0 ? "flex" : "none";
+      document.getElementById("sumDisc").textContent = `− ${fmt(effDisc)}`;
+      document.getElementById("sumShipLbl").textContent = `أجور التوصيل (${govName})`;
+      document.getElementById("sumShip").innerHTML = ship === 0 ? `<span style="color:var(--success);font-weight:800;">مجاني 🎉</span>` : fmt(ship);
+      document.getElementById("sumTotal").textContent = fmt(sub - effDisc + ship);
+    }
+
+    function setPay(m) {
+      payMethod = m;
+      document.getElementById("payCod").classList.toggle("active", m === "cod");
+      document.getElementById("paySham").classList.toggle("active", m === "sham");
+    }
+
+    function sendWhatsApp() {
+      if (!cart.length) return;
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const addr = document.getElementById("cAddr").value.trim();
+      const govName = document.getElementById("cGov").value;
+      if (name.length < 2 || phone.length < 8 || addr.length < 3) {
+        toast("يرجى إكمال الاسم ورقم الموبايل والعنوان");
+        return;
+      }
+      const sub = cart.reduce((s, i) => s + (i.usd * i.qty), 0);
+      const gov = GOVS.find(g => g.name === govName) || GOVS[0];
+      const ship = sub >= FREE_SHIP_USD ? 0 : gov.usd;
+      const effDisc = Math.min(discountUsd, sub);
+      const id = Math.floor(1000 + Math.random() * 9000);
+
+      const items = cart.map((i, n) => `${n+1}. *${i.name}* (${i.vol}) × ${i.qty} = ${fmt(i.usd * i.qty)}`).join("\n");
+      const msg = [
+        `🌿 *طلب جديد — Lucille. Cosmetic Syria* 🌿`,
+        `🔖 رقم الطلب: *#${id}*`,
+        `━━━━━━━━━━━━━━`,
+        `👤 الاسم: ${name}`,
+        `📞 الموبايل: ${phone}`,
+        `📍 المحافظة: ${govName} — ${addr}`,
+        `━━━━━━━━━━━━━━`,
+        `🛍️ *المنتجات:*`,
+        items,
+        `━━━━━━━━━━━━━━`,
+        effDisc > 0 ? `🎟️ خصم LUCILLE9: −${fmt(effDisc)}` : "",
+        `💳 الدفع: ${payMethod === 'cod' ? 'نقداً عند الاستلام 💵' : 'شام كاش / سيريتل كاش 📱'}`,
+        `🚚 التوصيل: ${ship === 0 ? 'مجاني 🎉' : fmt(ship)}`,
+        `💎 *الإجمالي النهائي: ${fmt(sub - effDisc + ship)}*`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    }
+
+    function openDrawer() { document.getElementById("backdrop").classList.add("open"); document.getElementById("drawer").classList.add("open"); }
+    function closeDrawer() { document.getElementById("backdrop").classList.remove("open"); document.getElementById("drawer").classList.remove("open"); }
+
+    (function init() {
+      populateGovs(); renderFilters(); renderProducts(); renderCart();
+      setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+        document.body.classList.remove("preloading");
+      }, 1200);
+    })();
+  </script>
+</body>
+</html>
