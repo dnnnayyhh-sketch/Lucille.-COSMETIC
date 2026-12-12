@@ -3,544 +3,635 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Lucille. COSMETIC | لوسيل للعناية بالبشرة والجسم — سوريا</title>
+  <title>Lucille. | لوسيل — أسطورة العناية والجمال الفاخر</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
-      --surface: #F2EFE9;
+      --bg: #FAF8F6;
       --card: #FFFFFF;
-      --ink: #121214;
-      --ink-soft: #636066;
-      --sage: #4B634E;
-      --sage-soft: rgba(75, 99, 78, 0.1);
-      --gold: #C49A5C;
-      --border: rgba(18, 18, 20, 0.085);
-      --glass: rgba(250, 249, 246, 0.84);
-      --success: #21805B;
-      --danger: #C93B4E;
+      --ink: #17161B;
+      --ink-soft: #63606B;
+      --accent: #C87D6B;
+      --accent-dark: #9E5949;
+      --gold: #D4AF37;
+      --gold-light: #FBF0C4;
+      --gold-deep: #9A7228;
+      --accent-glow: rgba(200, 125, 107, 0.3);
+      --blush: #F4E6E2;
+      --blush-soft: #FBF4F1;
+      --border: rgba(23, 22, 27, 0.08);
+      --glass: rgba(250, 248, 246, 0.8);
+      --success: #248562;
+      --danger: #CF4356;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --shadow-sm: 0 6px 24px rgba(18, 18, 20, 0.045);
-      --shadow-md: 0 18px 46px rgba(18, 18, 20, 0.085);
+      --shadow-sm: 0 6px 24px rgba(23, 22, 27, 0.045);
+      --shadow-md: 0 18px 44px rgba(23, 22, 27, 0.085);
+      --shadow-lg: 0 28px 70px rgba(23, 22, 27, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg); color: var(--ink); line-height: 1.55;
-      overflow-x: hidden; padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      background-color: var(--bg); color: var(--ink); line-height: 1.55;
+      overflow-x: hidden; padding-bottom: calc(112px + env(safe-area-inset-bottom));
     }
     body.preloading { overflow: hidden; height: 100dvh; }
 
-    /* ==================== CINEMATIC PRELOADER ==================== */
-    #preloader {
-      position: fixed; inset: 0; z-index: 9999; background: #FAF9F6;
+    /* ==================== AMBIENT AURORA ==================== */
+    .ambient-orbs { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(75px); opacity: 0.48;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; background: #F1D3CA; top: -80px; right: -80px; }
+    .orb-2 { width: 300px; height: 300px; background: #EAD3A8; bottom: 12%; left: -90px; animation-delay: -6s; }
+    @keyframes floatOrb { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(28px,36px) scale(1.12)} }
+
+    /* ==================== 24K ROYAL GOLD PRELOADER ==================== */
+    #goldPreloader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #241D12 0%, #0E0C0A 58%, #050506 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: opacity 0.75s var(--ease), visibility 0.75s;
+      text-align: center; padding: 24px; overflow: hidden;
+      transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), visibility 0.9s;
     }
-    #preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .pre-logo {
-      font-family: 'Playfair Display', serif; font-size: 3.1rem; font-weight: 700;
-      color: var(--ink); letter-spacing: -0.02em;
-      animation: fadeUp 0.8s var(--ease) forwards;
+    #goldPreloader.hide { opacity: 0; transform: scale(1.08); visibility: hidden; pointer-events: none; }
+    .gold-aura {
+      position: absolute; width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, transparent 68%);
+      filter: blur(22px); animation: goldPulse 2.8s ease-in-out infinite;
     }
-    .pre-logo span { color: var(--sage); }
-    .pre-sub { font-size: 0.72rem; letter-spacing: 0.36em; color: var(--ink-soft); margin-top: 2px; }
-    .pre-bar { width: 130px; height: 2px; background: var(--surface); margin-top: 20px; overflow: hidden; border-radius: 99px; }
-    .pre-bar i { display: block; height: 100%; width: 0%; background: var(--ink); animation: pLoad 1.15s var(--ease) forwards; }
-    @keyframes pLoad { to { width: 100%; } }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes goldPulse { 0%,100%{transform:scale(0.95);opacity:0.7} 50%{transform:scale(1.12);opacity:1} }
 
-    /* ==================== TOP STRIP & STICKY HEADER ==================== */
-    .top-strip {
-      background: var(--ink); color: #FAF9F6; font-size: 0.74rem; font-weight: 500;
-      padding: 8px 14px; text-align: center; letter-spacing: 0.01em;
+    .gold-crest-wrap {
+      position: relative; z-index: 2; width: 142px; height: 142px; margin-bottom: 18px;
+      filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.55));
+      animation: crestFloat 3s ease-in-out infinite;
     }
-    .top-strip b { color: #E8C996; }
+    @keyframes crestFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .ring-cw { transform-origin: 70px 70px; animation: spin360 15s linear infinite; }
+    .ring-ccw { transform-origin: 70px 70px; animation: spin360 22s linear infinite reverse; }
+    @keyframes spin360 { to { transform: rotate(360deg); } }
 
-    .header {
+    .gold-wordmark {
+      position: relative; z-index: 2;
+      font-family: 'Playfair Display', serif; font-size: 2.7rem; font-weight: 700; letter-spacing: 0.08em;
+      background: linear-gradient(110deg, #9A7228 0%, #FBF0C4 28%, #D4AF37 50%, #FFF7D6 72%, #9A7228 100%);
+      background-size: 220% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmerGold 2.6s linear infinite;
+      text-shadow: 0 6px 30px rgba(212, 175, 55, 0.25);
+    }
+    @keyframes shimmerGold { to { background-position: 220% center; } }
+    .gold-sub {
+      position: relative; z-index: 2; color: rgba(251, 240, 196, 0.78);
+      font-size: 0.76rem; letter-spacing: 0.34em; margin-top: 4px; text-transform: uppercase;
+    }
+    .gold-bar {
+      position: relative; z-index: 2; width: 165px; height: 2px;
+      background: rgba(251, 240, 196, 0.14); border-radius: 99px; margin-top: 22px; overflow: hidden;
+    }
+    .gold-bar span {
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, #9A7228, #FBF0C4, #D4AF37);
+      box-shadow: 0 0 12px #D4AF37; animation: loadBar 1.55s var(--ease) forwards;
+    }
+    @keyframes loadBar { to { width: 100%; } }
+
+    /* ==================== URGENCY BAR & STICKY HEADER ==================== */
+    .urgency-bar {
+      background: linear-gradient(90deg, #141210 0%, #2B2217 50%, #141210 100%);
+      color: #FAF8F6; font-size: 0.76rem; font-weight: 500; padding: 9px 14px;
+      text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.85); animation: pulseDot 1.8s infinite;
+    }
+    @keyframes pulseDot { 0%{box-shadow:0 0 0 0 rgba(212,175,55,0.8)} 70%{box-shadow:0 0 0 8px rgba(212,175,55,0)} 100%{box-shadow:0 0 0 0 rgba(212,175,55,0)} }
+    .timer-pill {
+      background: rgba(212,175,55,0.16); border: 1px solid rgba(251,240,196,0.35);
+      color: #FBF0C4; padding: 2px 10px; border-radius: 999px; font-weight: 800; direction: ltr;
+    }
+
+    .glass-header {
       position: sticky; top: 0; z-index: 60;
       background: var(--glass); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 1100px; margin: 0 auto; padding: 10px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      max-width: 1040px; margin: 0 auto; padding: 10px 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; line-height: 1; }
-    .brand-main { font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand-main span { color: var(--sage); }
-    .brand-sub { font-size: 0.58rem; letter-spacing: 0.28em; color: var(--ink-soft); margin-top: 2px; }
+    .brand-mark { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); }
+    .brand-crest-sm {
+      width: 42px; height: 42px; border-radius: 14px;
+      background: linear-gradient(145deg, #171411, #2D2315);
+      display: grid; place-items: center; flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25), inset 0 0 0 1.2px rgba(212, 175, 55, 0.65);
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.08; }
+    .brand-name {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+      background: linear-gradient(90deg, #17161B, #9A7228, #17161B);
+      background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmerGold 6s linear infinite;
+    }
+    .brand-sub { font-size: 0.65rem; color: var(--ink-soft); font-weight: 700; }
 
-    .h-actions { display: flex; align-items: center; gap: 8px; }
-    .curr-btn {
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .curr-pill {
       background: var(--card); border: 1px solid var(--border); color: var(--ink);
-      height: 36px; padding: 0 12px; border-radius: 999px; font-family: inherit;
-      font-size: 0.76rem; font-weight: 800; cursor: pointer; transition: 0.25s;
+      height: 38px; padding: 0 11px; border-radius: 999px; font-family: inherit;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer; box-shadow: var(--shadow-sm);
     }
-    .curr-btn:hover { border-color: var(--ink); }
-    .icon-btn {
-      position: relative; background: var(--card); border: 1px solid var(--border);
-      color: var(--ink); width: 38px; height: 38px; border-radius: 50%;
-      display: grid; place-items: center; cursor: pointer; transition: 0.25s;
+    .header-cart-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--ink);
+      height: 38px; padding: 0 12px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      box-shadow: var(--shadow-sm);
     }
-    .icon-btn:hover { border-color: var(--ink); }
-    .badge {
-      position: absolute; top: -3px; left: -3px; background: var(--ink); color: #FFF;
-      min-width: 19px; height: 19px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
-      display: grid; place-items: center; padding: 0 4px; transition: transform 0.25s var(--ease);
+    .cart-count-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #FFF;
+      min-width: 21px; height: 21px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      display: grid; place-items: center; padding: 0 5px; transition: transform 0.3s var(--ease);
     }
-    .badge.bump { transform: scale(1.38); }
+    .cart-count-badge.bump { transform: scale(1.4); }
 
-    /* ==================== CONTAINER & DUAL EDITORIAL HERO ==================== */
-    .container { max-width: 1100px; margin: 0 auto; padding: 18px 16px 32px; }
+    /* ==================== HERO & DUAL SHOWCASE ==================== */
+    .app-container { max-width: 1040px; margin: 0 auto; padding: 18px 16px 32px; }
+    .hero-card {
+      position: relative; border-radius: 30px; overflow: hidden;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F9F0EC 55%, #F2E2D8 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 26px 20px; margin-bottom: 18px; box-shadow: var(--shadow-md);
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
+    }
+    @media (min-width: 768px) { .hero-card { grid-template-columns: 1.15fr 1fr; padding: 38px 40px; } }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.88); border: 1px solid rgba(212,175,55,0.4);
+      color: var(--gold-deep); padding: 5px 13px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800; margin-bottom: 12px;
+    }
+    .hero-title { font-size: clamp(1.75rem, 5vw, 2.55rem); font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+    .hero-title span {
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--accent));
+      background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: shimmerGold 4s linear infinite;
+    }
+    .hero-desc { font-size: 0.9rem; color: var(--ink-soft); max-width: 460px; margin-bottom: 18px; }
+    .hero-cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #17161B 0%, #342A2F 100%);
+      color: #FFF; border: none; padding: 13px 24px; border-radius: 16px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      box-shadow: 0 12px 28px rgba(23, 22, 27, 0.22);
+    }
+    .btn-primary::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(251,240,196,0.35), transparent);
+      transform: skewX(-25deg); animation: shineSweep 3.2s infinite;
+    }
+    @keyframes shineSweep { 0%{left:-120%} 45%,100%{left:150%} }
+    .hero-stat { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; }
 
-    .dual-hero { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
-    @media (min-width: 720px) { .dual-hero { grid-template-columns: 1fr 1fr; gap: 18px; } }
-
-    .hero-tile {
-      position: relative; border-radius: 26px; overflow: hidden; min-height: 290px;
-      display: flex; align-items: flex-end; text-decoration: none; color: #FFF;
-      box-shadow: var(--shadow-md);
+    .hero-visual-grid { display: grid; grid-template-columns: 1.2fr 0.85fr; gap: 10px; }
+    .hero-visual {
+      position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 4.6;
+      box-shadow: 0 16px 36px rgba(200, 125, 107, 0.2); border: 1.5px solid rgba(255,255,255,0.9);
     }
-    .hero-tile img {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.9s var(--ease);
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease); }
+    .hero-visual:hover img { transform: scale(1.06); }
+    .hero-crest-stamp {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(20,18,16,0.78); backdrop-filter: blur(8px);
+      border: 1px solid rgba(212,175,55,0.6); border-radius: 12px;
+      padding: 4px 9px; color: #FBF0C4; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em;
     }
-    .hero-tile:hover img { transform: scale(1.06); }
-    .hero-tile::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(18,18,20,0.06) 35%, rgba(18,18,20,0.82) 100%);
+    .hero-tag-bottom {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+      padding: 5px 10px; border-radius: 11px; font-size: 0.72rem; font-weight: 800; color: var(--ink);
     }
-    .tile-body {
-      position: relative; z-index: 2; padding: 22px 20px; width: 100%;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-    }
-    .tile-title { font-size: 1.65rem; font-weight: 900; line-height: 1.15; margin-bottom: 4px; }
-    .tile-sub { font-size: 0.82rem; color: rgba(255,255,255,0.88); }
-    .tile-arrow {
-      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
-      border: 1px solid rgba(255,255,255,0.55); background: rgba(255,255,255,0.14);
-      backdrop-filter: blur(8px); display: grid; place-items: center; font-size: 1.05rem;
-    }
-
-    /* ==================== FORMULA MARQUEE & ATLAS ==================== */
+        /* ==================== MARQUEE, TRUST & SHIPPING TRACKER ==================== */
     .marquee-wrap {
       overflow: hidden; background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 10px 0; margin-bottom: 18px; box-shadow: var(--shadow-sm);
     }
-    .marquee-track { display: flex; gap: 28px; width: max-content; animation: mScroll 24s linear infinite; }
-    .marquee-item { font-size: 0.79rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .marquee-item i { color: var(--sage); font-style: normal; }
-    @keyframes mScroll { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
+    .marquee-track { display: flex; gap: 28px; width: max-content; animation: marqueeScroll 22s linear infinite; }
+    .marquee-item { font-size: 0.8rem; font-weight: 800; color: var(--ink); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .marquee-item span { color: var(--gold-deep); }
+    @keyframes marqueeScroll { 0%{transform:translateX(0)} 100%{transform:translateX(50%)} }
 
-    .atlas-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
-      padding: 18px; margin-bottom: 24px; box-shadow: var(--shadow-sm);
+    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .trust-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 12px 10px; display: flex; flex-direction: column; align-items: center;
+      text-align: center; gap: 6px; box-shadow: var(--shadow-sm);
     }
-    .atlas-kicker { font-size: 0.72rem; font-weight: 800; color: var(--sage); margin-bottom: 2px; }
-    .atlas-title { font-size: 1.18rem; font-weight: 900; margin-bottom: 12px; }
-    .atlas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    @media (min-width: 640px) { .atlas-grid { grid-template-columns: repeat(4, 1fr); } }
-    .atlas-item {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 15px;
-      padding: 12px 10px; text-align: center; font-size: 0.77rem; font-weight: 800;
-    }
-    .atlas-item span { display: block; font-size: 1.3rem; margin-bottom: 4px; }
-        /* ==================== CATALOG & LUXURY PRODUCT CARDS ==================== */
-    .sec-head {
-      display: flex; align-items: flex-end; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
-    }
-    .sec-title { font-size: 1.4rem; font-weight: 900; }
-    .sec-sub { font-size: 0.8rem; color: var(--ink-soft); }
+    @media (min-width: 640px) { .trust-item { flex-direction: row; justify-content: center; padding: 14px 16px; gap: 10px; } }
+    .trust-icon { width: 34px; height: 34px; border-radius: 11px; background: var(--blush-soft); color: var(--accent-dark); display: grid; place-items: center; flex-shrink: 0; }
+    .trust-label { font-size: 0.76rem; font-weight: 800; }
 
-    .pills { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
-    .pills::-webkit-scrollbar { display: none; }
-    .pill {
+    .shipping-tracker {
+      background: var(--card); border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 20px; padding: 14px 16px; margin-bottom: 24px; box-shadow: var(--shadow-sm);
+    }
+    .shipping-tracker-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.82rem; font-weight: 700; margin-bottom: 9px; }
+    .shipping-tracker-top .unlocked { color: var(--success); }
+    .progress-track { height: 7px; background: var(--blush); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.55s var(--ease); }
+    .progress-fill.complete { background: linear-gradient(90deg, #248562, #45B88E); }
+
+    /* ==================== PRODUCTS GRID & ACCORDIONS ==================== */
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+    .section-title { font-size: 1.35rem; font-weight: 900; }
+    .section-sub { font-size: 0.8rem; color: var(--ink-soft); }
+    .filter-pills { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .filter-pill {
       background: var(--card); border: 1px solid var(--border); color: var(--ink-soft);
-      padding: 7px 16px; border-radius: 999px; font-family: inherit;
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.25s;
+      padding: 7px 15px; border-radius: 999px; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.25s;
     }
-    .pill.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+    .filter-pill.active { background: var(--ink); color: #FFF; border-color: var(--ink); box-shadow: 0 8px 18px rgba(23,22,27,0.18); }
 
-    .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    @media (min-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
+    .products-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 680px) { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; } }
 
-    .p-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 28px;
-      overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
-      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
+    .product-card {
+      position: relative; background: var(--card); border: 1px solid var(--border);
+      border-radius: 28px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s;
     }
-    .p-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: rgba(75,99,78,0.3); }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(212,175,55,0.45); }
 
-    .p-media {
-      position: relative; aspect-ratio: 4 / 3.4; background: #F4F2EE;
-      display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 14px;
+    .product-media {
+      position: relative; aspect-ratio: 4 / 3.4; overflow: hidden;
+      background: linear-gradient(145deg, #FBF6F3, #F3E9E2);
     }
-    .p-media img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
-      transition: transform 0.7s var(--ease);
-    }
-    .p-card:hover .p-media img { transform: scale(1.06); }
-
-    .p-vegan {
-      position: absolute; top: 13px; right: 13px;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-      color: var(--sage); padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 800;
-      border: 1px solid rgba(75,99,78,0.18);
-    }
-    .p-stock {
-      position: absolute; bottom: 12px; right: 13px;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-      color: var(--success); padding: 3px 10px; border-radius: 999px; font-size: 0.69rem; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .p-stock i { width: 7px; height: 7px; border-radius: 50%; background: var(--success); display: inline-block; }
-    .p-vol-chip {
-      position: absolute; top: 13px; left: 13px;
-      background: rgba(18,18,20,0.8); color: #FFF;
-      padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+    .product-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+    .product-card:hover .product-media img { transform: scale(1.06); }
+    .product-media::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(23,22,27,0.04) 60%, rgba(255,255,255,0.95) 100%);
     }
 
-    .p-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-    .p-cat-lbl { font-size: 0.72rem; color: var(--sage); font-weight: 800; margin-bottom: 3px; }
-    .p-title { font-size: 1.15rem; font-weight: 900; line-height: 1.25; margin-bottom: 6px; }
-    .p-short { font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 14px; line-height: 1.55; }
+    .product-crest-seal {
+      position: absolute; bottom: 12px; left: 14px; z-index: 3;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(145deg, #171411, #2D2315);
+      border: 1.2px solid rgba(212, 175, 55, 0.8);
+      display: grid; place-items: center; color: #FBF0C4; font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    }
+    .product-badge {
+      position: absolute; top: 14px; right: 14px; z-index: 3;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(10px);
+      color: var(--ink); padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+    }
+    .product-badge.hot { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #FFF; }
+    .rating-chip {
+      position: absolute; top: 14px; left: 14px; z-index: 3;
+      background: rgba(23,22,27,0.78); backdrop-filter: blur(8px);
+      color: #FBF0C4; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    }
 
-    /* Price & Direct Add Row */
-    .p-buy-row {
+    .product-body { padding: 6px 18px 18px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 2; }
+    .product-meta-line { font-size: 0.73rem; font-weight: 800; color: var(--accent-dark); margin-bottom: 3px; }
+    .product-name { font-size: 1.1rem; font-weight: 900; margin-bottom: 5px; }
+    .product-subtitle { font-size: 0.81rem; color: var(--ink-soft); margin-bottom: 14px; }
+
+    .product-footer {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
-      padding: 10px 12px; margin-bottom: 14px;
+      background: var(--blush-soft); border: 1px solid rgba(200,125,107,0.22);
+      border-radius: 16px; padding: 10px 12px; margin-bottom: 14px;
     }
-    .p-price-box { display: flex; flex-direction: column; line-height: 1.15; }
-    .p-price { font-size: 1.12rem; font-weight: 900; color: var(--ink); }
-    .p-price-sub { font-size: 0.68rem; color: var(--ink-soft); font-weight: 600; }
+    .price-stack { display: flex; flex-direction: column; line-height: 1.15; }
+    .price-old { font-size: 0.72rem; color: var(--ink-soft); text-decoration: line-through; }
+    .price-now { font-size: 1.12rem; font-weight: 900; color: var(--ink); }
     .btn-add {
-      background: var(--ink); color: #FFF; border: none; padding: 11px 18px; border-radius: 13px;
-      font-family: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer;
-      transition: transform 0.2s var(--ease), background 0.25s;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: #FFF; border: none; padding: 11px 16px; border-radius: 13px;
+      font-family: inherit; font-size: 0.83rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 20px var(--accent-glow); transition: transform 0.25s var(--ease);
     }
-    .btn-add:hover { background: var(--sage); }
-    .btn-add:active { transform: scale(0.95); }
+    .btn-add:active { transform: scale(0.93); }
 
-    /* ==================== SMOOTH COLLAPSIBLE ACCORDIONS UNDER EACH PRODUCT ==================== */
+    /* Smooth Collapsible Accordions */
     .acc-list { border-top: 1px solid var(--border); margin-top: auto; }
     .acc-item { border-bottom: 1px solid var(--border); }
     .acc-item:last-child { border-bottom: none; }
-
     .acc-trigger {
-      width: 100%; background: none; border: none; padding: 12px 2px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-family: inherit; font-size: 0.84rem; font-weight: 800; color: var(--ink);
+      width: 100%; background: none; border: none; padding: 11px 2px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-family: inherit; font-size: 0.82rem; font-weight: 800; color: var(--ink);
       cursor: pointer; text-align: right;
     }
     .acc-plus {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--bg);
-      display: grid; place-items: center; font-size: 1rem; font-weight: 700; color: var(--ink-soft);
+      width: 23px; height: 23px; border-radius: 50%; background: var(--blush-soft); color: var(--accent-dark);
+      display: grid; place-items: center; font-size: 1rem; font-weight: 800;
       transition: transform 0.35s var(--ease), background 0.25s, color 0.25s; flex-shrink: 0;
     }
-    .acc-item.open .acc-plus { transform: rotate(45deg); background: var(--ink); color: #FFF; }
-
-    .acc-panel {
-      display: grid; grid-template-rows: 0fr;
-      transition: grid-template-rows 0.38s var(--ease);
-    }
+    .acc-item.open .acc-plus { transform: rotate(45deg); background: var(--ink); color: #FBF0C4; }
+    .acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.38s var(--ease); }
     .acc-item.open .acc-panel { grid-template-rows: 1fr; }
     .acc-inner { overflow: hidden; }
-    .acc-content { padding: 2px 2px 14px; font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
-
-    .spec-row {
-      display: grid; grid-template-columns: 92px 1fr; gap: 8px;
-      padding: 6px 0; border-bottom: 1px dashed var(--border);
-    }
+    .acc-content { padding: 2px 2px 12px; font-size: 0.79rem; color: var(--ink-soft); line-height: 1.6; }
+    .spec-row { display: grid; grid-template-columns: 88px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--border); }
     .spec-row:last-child { border-bottom: none; }
-    .spec-k { font-weight: 800; color: var(--ink); font-size: 0.77rem; }
-    .spec-v { color: var(--ink-soft); font-size: 0.78rem; }
+    .spec-k { font-weight: 800; color: var(--ink); font-size: 0.76rem; }
+    .step-row { display: flex; gap: 8px; padding: 4px 0; align-items: flex-start; }
+    .step-num { font-size: 0.7rem; font-weight: 900; color: var(--accent-dark); background: var(--blush); padding: 2px 7px; border-radius: 7px; flex-shrink: 0; }
+    .note-box { background: var(--bg); border-right: 3px solid var(--gold); border-radius: 8px; padding: 7px 10px; margin-top: 7px; font-size: 0.75rem; color: var(--ink); }
 
-    .step-row { display: flex; gap: 10px; padding: 5px 0; align-items: flex-start; }
-    .step-num {
-      font-size: 0.72rem; font-weight: 900; color: var(--sage); background: var(--sage-soft);
-      padding: 2px 7px; border-radius: 7px; flex-shrink: 0; margin-top: 2px;
+    /* Flying Orb & Floating Cart */
+    .fly-orb {
+      position: fixed; z-index: 999; width: 18px; height: 18px; border-radius: 50%;
+      background: radial-gradient(circle, #FFF 0%, var(--gold) 50%, var(--accent) 100%);
+      box-shadow: 0 0 18px var(--gold); pointer-events: none;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
     }
-    .note-box {
-      background: var(--bg); border-right: 3px solid var(--sage); border-radius: 8px;
-      padding: 8px 10px; margin-top: 8px; font-size: 0.76rem; color: var(--ink);
+    .floating-cart-wrap {
+      position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(135%); width: calc(100% - 28px); max-width: 520px;
+      z-index: 80; transition: transform 0.45s var(--ease);
     }
+    .floating-cart-wrap.visible { transform: translateX(-50%) translateY(0); }
+    .floating-cart-bar {
+      width: 100%; background: rgba(20,18,16,0.94); backdrop-filter: blur(18px);
+      color: #FFF; border: 1px solid rgba(212,175,55,0.42); border-radius: 22px;
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; font-family: inherit; box-shadow: 0 18px 46px rgba(20,18,16,0.38);
+    }
+    .float-left { display: flex; align-items: center; gap: 12px; }
+    .float-badge { background: linear-gradient(135deg, var(--gold-deep), var(--gold)); color: #141210; width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; font-weight: 900; }
+    .float-info { text-align: right; line-height: 1.25; }
+    .float-label { font-size: 0.72rem; color: #D8D1C7; display: block; }
+    .float-total { font-size: 0.98rem; font-weight: 800; }
+    .float-cta { background: #FBF0C4; color: #141210; padding: 8px 15px; border-radius: 13px; font-size: 0.82rem; font-weight: 900; }
 
-    /* ==================== REVIEWS & DRAWER ==================== */
-    .reviews-sec { margin-top: 28px; }
-    .rev-scroll { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
-    .rev-scroll::-webkit-scrollbar { display: none; }
-    .rev-card {
-      min-width: 265px; max-width: 290px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 15px; box-shadow: var(--shadow-sm);
-    }
-    .rev-stars { color: #D99B26; font-size: 0.85rem; margin-bottom: 5px; }
-    .rev-text { font-size: 0.8rem; color: var(--ink); margin-bottom: 8px; }
-    .rev-meta { font-size: 0.72rem; color: var(--ink-soft); font-weight: 700; }
-
-    .backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(18,18,20,0.56);
-      backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity 0.3s;
-    }
-    .backdrop.open { opacity: 1; pointer-events: auto; }
-    .drawer {
+    /* Drawer & Checkout */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(20,18,16,0.58); backdrop-filter: blur(8px); z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .cart-drawer {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%);
-      width: 100%; max-width: 540px; max-height: 92dvh; background: var(--bg);
-      border-radius: 28px 28px 0 0; z-index: 110; display: flex; flex-direction: column;
-      transition: transform 0.45s var(--ease); overflow: hidden;
+      width: 100%; max-width: 560px; max-height: 92dvh; background: var(--bg);
+      border-radius: 30px 30px 0 0; z-index: 110; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg); transition: transform 0.5s var(--ease); overflow: hidden;
     }
-    .drawer.open { transform: translateX(-50%) translateY(0); }
-    .drawer-head { padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
-    .drawer-scroll { overflow-y: auto; padding: 14px 16px calc(24px + env(safe-area-inset-bottom)); flex: 1; }
+    .cart-drawer.open { transform: translateX(-50%) translateY(0); }
+    .drawer-handle { width: 44px; height: 5px; border-radius: 999px; background: rgba(23,22,27,0.16); margin: 10px auto 4px; flex-shrink: 0; }
+    .drawer-head { padding: 8px 20px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+    .btn-close-drawer { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
+    .drawer-scroll { overflow-y: auto; padding: 16px 18px calc(24px + env(safe-area-inset-bottom)); flex: 1; }
 
-    .cart-item {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 10px; display: flex; align-items: center; gap: 10px; margin-bottom: 9px;
-    }
-    .cart-item img { width: 54px; height: 54px; border-radius: 11px; object-fit: contain; background: var(--surface); padding: 3px; }
-    .ci-info { flex: 1; min-width: 0; }
-    .ci-name { font-size: 0.84rem; font-weight: 800; }
-    .ci-price { font-size: 0.8rem; color: var(--sage); font-weight: 800; }
-    .qty-box { display: flex; align-items: center; gap: 5px; background: var(--bg); padding: 3px; border-radius: 10px; border: 1px solid var(--border); }
-    .qty-btn { width: 25px; height: 25px; border: none; background: var(--card); border-radius: 7px; font-weight: 800; cursor: pointer; }
+    .cart-item { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 11px; display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+    .cart-item img { width: 58px; height: 58px; border-radius: 13px; object-fit: cover; flex-shrink: 0; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-size: 0.86rem; font-weight: 800; }
+    .cart-item-price { font-size: 0.84rem; font-weight: 800; color: var(--accent-dark); }
+    .qty-stepper { display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 4px; }
+    .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: none; background: var(--card); font-weight: 800; cursor: pointer; }
 
-    .block { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 14px; margin-bottom: 12px; }
-    .block-h { font-size: 0.86rem; font-weight: 800; margin-bottom: 9px; }
-    .f-group { margin-bottom: 9px; }
-    .f-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
-    .f-input, .f-select {
-      width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; font-family: inherit; font-size: 0.86rem; font-weight: 600; outline: none;
-    }
+    .checkout-block { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 15px; margin-bottom: 13px; }
+    .block-title { font-size: 0.9rem; font-weight: 800; margin-bottom: 10px; }
+    .field-group { margin-bottom: 10px; }
+    .field-label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+    .field-input, .field-select { width: 100%; background: var(--bg); border: 1.5px solid var(--border); border-radius: 13px; padding: 10px 12px; font-family: inherit; font-size: 0.87rem; font-weight: 600; outline: none; }
+    .field-input:focus, .field-select:focus { border-color: var(--gold); background: #FFF; }
     .coupon-row { display: flex; gap: 8px; }
-    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .pay-opt {
-      background: var(--bg); border: 1.5px solid var(--border); border-radius: 13px;
-      padding: 10px; text-align: center; cursor: pointer; font-size: 0.77rem; font-weight: 800;
+    .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pay-card { background: var(--bg); border: 1.5px solid var(--border); border-radius: 15px; padding: 11px 8px; cursor: pointer; text-align: center; transition: 0.25s; }
+    .pay-card.selected { background: var(--blush-soft); border-color: var(--gold); box-shadow: 0 6px 18px rgba(212,175,55,0.2); }
+    .pay-title { font-size: 0.79rem; font-weight: 800; margin-top: 3px; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 7px; font-weight: 600; }
+    .summary-row.total { border-top: 1px solid var(--border); padding-top: 10px; margin-top: 8px; font-size: 1.04rem; font-weight: 900; color: var(--ink); }
+    .btn-whatsapp-order {
+      width: 100%; background: linear-gradient(135deg, #25D366, #16A34A); color: #FFF; border: none;
+      padding: 15px; border-radius: 18px; font-family: inherit; font-size: 0.95rem; font-weight: 900;
+      cursor: pointer; box-shadow: 0 12px 28px rgba(37, 211, 102, 0.34);
     }
-    .pay-opt.active { background: var(--sage-soft); border-color: var(--sage); color: var(--ink); }
-    .sum-row { display: flex; justify-content: space-between; font-size: 0.83rem; color: var(--ink-soft); margin-bottom: 6px; font-weight: 600; }
-    .sum-row.total { border-top: 1px solid var(--border); padding-top: 9px; margin-top: 7px; font-size: 1rem; font-weight: 900; color: var(--ink); }
-    .btn-wa {
-      width: 100%; background: linear-gradient(135deg, #25D366, #16A34A); color: #FFF;
-      border: none; padding: 14px; border-radius: 16px; font-family: inherit; font-size: 0.92rem;
-      font-weight: 900; cursor: pointer; box-shadow: 0 10px 24px rgba(37,211,102,0.28);
-    }
-
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 85;
-      background: rgba(250, 249, 246, 0.95); backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-    }
-    .nav-btn {
-      background: none; border: none; color: var(--ink-soft); font-family: inherit;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 0.7rem; font-weight: 700; cursor: pointer;
-    }
-    .nav-btn.active { color: var(--ink); }
-
     .toast {
-      position: fixed; top: 74px; left: 50%; transform: translateX(-50%) translateY(-16px);
-      background: var(--ink); color: #FFF; padding: 9px 18px; border-radius: 999px;
-      font-size: 0.8rem; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none; transition: 0.3s;
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%) translateY(-20px);
+      background: rgba(20,18,16,0.95); color: #FBF0C4; border: 1px solid rgba(212,175,55,0.35);
+      padding: 10px 18px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      z-index: 200; opacity: 0; pointer-events: none; transition: 0.35s;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #confettiCanvas { position: fixed; inset: 0; z-index: 260; pointer-events: none; }
   </style>
 </head>
 <body class="preloading">
 
-  <!-- PRELOADER -->
-  <div id="preloader">
-    <div class="pre-logo">Lucille<span>.</span></div>
-    <div class="pre-sub">COSMETIC • SYRIA</div>
-    <div class="pre-bar"><i></i></div>
+  <div class="ambient-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+
+  <!-- 0. 24K ROYAL GOLD PRELOADER -->
+  <div id="goldPreloader">
+    <div class="gold-aura"></div>
+    <div class="gold-crest-wrap">
+      <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gold24k" x1="10" y1="10" x2="130" y2="130" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFF9DF"/>
+            <stop offset="32%" stop-color="#E6C36A"/>
+            <stop offset="65%" stop-color="#B88A2E"/>
+            <stop offset="100%" stop-color="#FBF0C4"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-cw" cx="70" cy="70" r="64" stroke="url(#gold24k)" stroke-width="1.2" stroke-dasharray="5 7" opacity="0.8"/>
+        <circle class="ring-ccw" cx="70" cy="70" r="56" stroke="url(#gold24k)" stroke-width="2" stroke-dasharray="110 24"/>
+        <circle cx="70" cy="70" r="48" stroke="url(#gold24k)" stroke-width="0.9" opacity="0.55"/>
+        <path d="M70 16 L74 28 L86 32 L74 36 L70 48 L66 36 L54 32 L66 28 Z" fill="url(#gold24k)" opacity="0.9"/>
+        <text x="70" y="92" text-anchor="middle" fill="url(#gold24k)" font-family="Playfair Display, serif" font-size="52" font-weight="700">L</text>
+        <circle cx="70" cy="118" r="2.5" fill="#FFF9DF"/>
+      </svg>
+    </div>
+    <div class="gold-wordmark">Lucille.</div>
+    <div class="gold-sub">MAISON DE COSMÉTIQUE • SYRIA</div>
+    <div class="gold-bar"><span></span></div>
   </div>
 
-  <!-- TOP BAR -->
-  <div class="top-strip">
-    ✦ المنصة الرسمية لـ Lucille Cosmetic في سوريا • <b>تعمل بدون VPN</b> • كود الخصم <b>LUCILLE9</b>
+  <!-- 1. URGENCY BAR -->
+  <div class="urgency-bar">
+    <span class="pulse-dot"></span>
+    <span>عرض إطلاق سوريا ينتهي خلال:</span>
+    <span class="timer-pill" id="countdownTimer">02:45:19</span>
+    <span>— كود الخصم الفوري: <strong style="color:#FBF0C4;">LUCILLE9</strong></span>
   </div>
 
-  <!-- STICKY HEADER -->
-  <header class="header">
+  <!-- 2. STICKY GLASS HEADER -->
+  <header class="glass-header">
     <div class="header-inner">
-      <a href="#top" class="brand">
-        <span class="brand-main">Lucille<span>.</span></span>
-        <span class="brand-sub">COSMETIC • VEGAN LAB</span>
+      <a href="#" class="brand-mark">
+        <div class="brand-crest-sm">
+          <span style="font-family:'Playfair Display',serif;color:#FBF0C4;font-size:1.3rem;font-weight:700;">L</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Lucille. • لوسيل</span>
+          <span class="brand-sub">أسطورة العناية النباتية الفاخرة</span>
+        </div>
       </a>
-      <div class="h-actions">
-        <button class="curr-btn" id="currBtn" onclick="toggleCurrency()">العملة: ل.س</button>
-        <button class="icon-btn" onclick="openDrawer()" aria-label="السلة">
-          🛍️ <span class="badge" id="cartBadge">0</span>
+      <div class="header-actions">
+        <button class="curr-pill" id="currBtn" onclick="toggleCurrency()">ل.س</button>
+        <button class="header-cart-btn" id="headerCartBtn" onclick="openDrawer()">
+          🛍️ <span>السلة</span>
+          <span class="cart-count-badge" id="headerCartBadge">0</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container" id="top">
+  <main class="app-container">
 
-    <!-- DUAL EDITORIAL HERO (REAL LUCILLE STUDIO IMAGES) -->
-    <section class="dual-hero">
-      <a href="#catalog" class="hero-tile" onclick="setCat('face')">
-        <img src="https://www.lucillecosmetic.com/cdn/shop/files/lucille-anayuz-skin-studio-20261123.webp?v=1795435052&width=800" alt="العناية بالبشرة - لوسيل" />
-        <div class="tile-body">
-          <div>
-            <h1 class="tile-title">العناية بالبشرة</h1>
-            <p class="tile-sub">سيرومات وغسولات للوجه بتركيبات نباتية لطيفة</p>
-          </div>
-          <span class="tile-arrow">↖</span>
+    <!-- 3. FUTURISTIC SOFT-LUXURY HERO WITH REAL LUCILLE IMAGES -->
+    <section class="hero-card">
+      <div>
+        <div class="hero-eyebrow">✦ إصدار إسطنبول الذهبي • الآن في سوريا بدون VPN</div>
+        <h1 class="hero-title">إشراقة ملكية تُحاكي <span>الأسطورة</span></h1>
+        <p class="hero-desc">تركيبات <strong>Lucille Cosmetic</strong> النباتية 100% للعناية بالبشرة والجسم، بلمسة مخملية وفحص فوري قبل الاستلام وطلب سريع بلمسة واحدة عبر واتساب.</p>
+        <div class="hero-cta-row">
+          <a href="#catalog" class="btn-primary">استكشفي التشكيلة ↓</a>
+          <span class="hero-stat">★ 4.9 تقييم • خالٍ من SLS</span>
         </div>
-      </a>
+      </div>
 
-      <a href="#catalog" class="hero-tile" onclick="setCat('body')">
-        <img src="https://www.lucillecosmetic.com/cdn/shop/files/lucille-anayuz-body-studio-20261123.webp?v=1795435052&width=800" alt="العناية بالجسم - لوسيل" />
-        <div class="tile-body">
-          <div>
-            <h2 class="tile-title">العناية بالجسم</h2>
-            <p class="tile-sub">مقشّرات بالسكر الطبيعي وزيت اللوز الحلو</p>
-          </div>
-          <span class="tile-arrow">↖</span>
+      <div class="hero-visual-grid">
+        <div class="hero-visual">
+          <img src="https://i.postimg.cc/7YV72htf/IMG-f5c9d46f-1330-46a5-a807-6989371e2baf.jpg" alt="العناية بالبشرة لوسيل" />
+          <div class="hero-crest-stamp">✦ LUCILLE</div>
+          <div class="hero-tag-bottom">العناية بالبشرة</div>
         </div>
-      </a>
+        <div class="hero-visual">
+          <img src="https://i.postimg.cc/zDwHs3rg/IMG-03b70fb2-a4ea-4a84-8f80-ebcfedbcfc49.jpg" alt="العناية بالجسم لوسيل" />
+          <div class="hero-tag-bottom">العناية بالجسم</div>
+        </div>
+      </div>
     </section>
 
-    <!-- LUXURY MARQUEE -->
+    <!-- 4. LUXURY MARQUEE -->
     <div class="marquee-wrap">
       <div class="marquee-track">
-        <div class="marquee-item"><i>✦</i> تركيبات نباتية 100%</div>
-        <div class="marquee-item"><i>✦</i> خالٍ من SLS والمواد القاسية</div>
-        <div class="marquee-item"><i>✦</i> شحن سريع لكل المحافظات السورية</div>
-        <div class="marquee-item"><i>✦</i> فحص الطلب قبل الاستلام</div>
-        <div class="marquee-item"><i>✦</i> تركيبات نباتية 100%</div>
-        <div class="marquee-item"><i>✦</i> خالٍ من SLS والمواد القاسية</div>
-        <div class="marquee-item"><i>✦</i> شحن سريع لكل المحافظات السورية</div>
-        <div class="marquee-item"><i>✦</i> فحص الطلب قبل الاستلام</div>
+        <div class="marquee-item"><span>✦</span> تركيبات نباتية 100% بختم Lucille</div>
+        <div class="marquee-item"><span>✦</span> خالٍ من SLS ومختبر جلدياً</div>
+        <div class="marquee-item"><span>✦</span> توصيل لجميع المحافظات السورية</div>
+        <div class="marquee-item"><span>✦</span> دفع عند الاستلام أو شام كاش</div>
+        <div class="marquee-item"><span>✦</span> تركيبات نباتية 100% بختم Lucille</div>
+        <div class="marquee-item"><span>✦</span> خالٍ من SLS ومختبر جلدياً</div>
+        <div class="marquee-item"><span>✦</span> توصيل لجميع المحافظات السورية</div>
+        <div class="marquee-item"><span>✦</span> دفع عند الاستلام أو شام كاش</div>
       </div>
     </div>
 
-    <!-- FORMULA ATLAS -->
-    <section class="atlas-box" id="atlas">
-      <div class="atlas-kicker">🌿 نهجنا في التركيبات النباتية</div>
-      <h2 class="atlas-title">دليل تركيبات لوسيل</h2>
-      <div class="atlas-grid">
-        <div class="atlas-item"><span>🌿</span>تركيبة نباتية 100%</div>
-        <div class="atlas-item"><span>💧</span>خالٍ من SLS</div>
-        <div class="atlas-item"><span>👁️</span>مختبر عينياً وجلدياً</div>
-        <div class="atlas-item"><span>✨</span>بلورات سكر طبيعية</div>
-      </div>
+    <!-- 5. TRUST BADGES -->
+    <section class="trust-strip">
+      <div class="trust-item"><div class="trust-icon">🌿</div><span class="trust-label">نباتي 100%</span></div>
+      <div class="trust-item"><div class="trust-icon">💳</div><span class="trust-label">دفع عند الاستلام</span></div>
+      <div class="trust-item"><div class="trust-icon">👁️</div><span class="trust-label">فحص قبل الاستلام</span></div>
     </section>
 
-    <!-- PRODUCTS CATALOG WITH INLINE ACCORDIONS -->
+    <!-- 6. LIVE FREE-SHIPPING TRACKER -->
+    <section class="shipping-tracker">
+      <div class="shipping-tracker-top">
+        <span id="shippingText">متبقي <strong>540,000 ل.س</strong> للحصول على توصيل مجاني 🚚</span>
+        <span id="shippingPercent" style="color:var(--accent-dark);">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="shippingBar"></div></div>
+    </section>
+
+    <!-- 7. PRODUCT SHOWCASE WITH COLLAPSIBLE ACCORDIONS -->
     <section id="catalog">
-      <div class="sec-head">
+      <div class="section-head">
         <div>
-          <h2 class="sec-title">مختارات لوسيل</h2>
-          <p class="sec-sub">افتحي القوائم المنسدلة تحت كل منتج للاطلاع على التركيبة والروتين والأسئلة الشائعة</p>
+          <h2 class="section-title">التشكيلة الأسطورية • Lucille</h2>
+          <p class="section-sub">افتحي القوائم المنسدلة تحت كل منتج للاطلاع على التركيبة والروتين</p>
         </div>
-        <div class="pills" id="catPills"></div>
+        <div class="filter-pills">
+          <button class="filter-pill active" onclick="setFilter('all', this)">الكل (4)</button>
+          <button class="filter-pill" onclick="setFilter('face', this)">العناية بالبشرة</button>
+          <button class="filter-pill" onclick="setFilter('body', this)">العناية بالجسم</button>
+        </div>
       </div>
-      <div class="grid" id="productsGrid"></div>
+      <div class="products-grid" id="productsGrid"></div>
     </section>
-
-    <!-- REAL CUSTOMER REVIEWS -->
-    <section class="reviews-sec">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-title">آراء عميلات لوسيل</h2>
-          <p class="sec-sub">تقييمات حقيقية من مستخدمات منتجات لوسيل</p>
-        </div>
-      </div>
-      <div class="rev-scroll">
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p class="rev-text">"خلال أسابيع قليلة غيّر سيروم فيتامين C البهتان في بشرتي تماماً، صارت أكثر إشراقاً وحيوية حتى بدون مكياج."</p>
-          <div class="rev-meta">Hande U. • سيروم فيتامين C والكولاجين</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p class="rev-text">"مقشر القهوة رائع، رائحة البن المحمّص حقيقية وتخلي البشرة متل الحرير من أول استخدام."</p>
-          <div class="rev-meta">Pınar Y. • مقشر الجسم بقهوة أرابيكا</div>
-        </div>
-        <div class="rev-card">
-          <div class="rev-stars">★★★★★</div>
-          <p class="rev-text">"مقشر الشاي الأخضر والألوفيرا يهدّئ البشرة الحساسة جداً ورائحته عشبية منعشة بدون أي تهيّج."</p>
-          <div class="rev-meta">Burcu H. • مقشر الشاي الأخضر والألوفيرا</div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- CART & SYRIAN CHECKOUT DRAWER -->
-  <div class="backdrop" id="backdrop" onclick="closeDrawer()"></div>
-  <aside class="drawer" id="drawer">
+  <!-- 8. FLOATING BOTTOM CART BAR -->
+  <div class="floating-cart-wrap" id="floatingCartWrap">
+    <button class="floating-cart-bar" onclick="openDrawer()">
+      <div class="float-left">
+        <span class="float-badge" id="floatCount">0</span>
+        <div class="float-info">
+          <span class="float-label">المجموع الحالي</span>
+          <span class="float-total" id="floatSubtotal">0 ل.س</span>
+        </div>
+      </div>
+      <span class="float-cta">إتمام الطلب ❮</span>
+    </button>
+  </div>
+
+  <!-- 9. SLIDE-UP CART & SYRIAN CHECKOUT DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-handle"></div>
     <div class="drawer-head">
-      <h3 style="font-weight:900; font-size:1.02rem;">سلة Lucille Cosmetic</h3>
-      <button class="icon-btn" onclick="closeDrawer()">✕</button>
+      <h3 style="font-weight:900;font-size:1.08rem;">سلة Lucille • الطلب السريع</h3>
+      <button class="btn-close-drawer" onclick="closeDrawer()">✕</button>
     </div>
     <div class="drawer-scroll">
-      <div id="cartList"></div>
+      <div id="cartItemsContainer"></div>
 
-      <div id="checkoutBox">
-        <div class="block">
-          <div class="block-h">🎟️ كود الخصم (جرّبي LUCILLE9)</div>
+      <div id="checkoutSection">
+        <div class="checkout-block">
+          <div class="block-title">🎟️ كود الخصم (جرّبي LUCILLE9)</div>
           <div class="coupon-row">
-            <input type="text" id="couponInput" class="f-input" placeholder="أدخلي LUCILLE9..." />
-            <button class="btn-add" style="padding:0 16px;" onclick="applyCoupon()">تطبيق</button>
+            <input type="text" id="couponInput" class="field-input" placeholder="أدخلي LUCILLE9..." />
+            <button type="button" class="btn-add" style="padding:0 16px;" onclick="applyCoupon()">تطبيق</button>
           </div>
-          <div id="couponMsg" style="font-size:0.75rem; margin-top:6px; font-weight:700;"></div>
+          <div id="couponMsg" style="font-size:0.75rem;margin-top:6px;font-weight:700;"></div>
         </div>
 
-        <div class="block">
-          <div class="block-h">📍 بيانات التوصيل في سوريا</div>
-          <div class="f-group"><label class="f-label">الاسم الكامل</label><input type="text" id="cName" class="f-input" placeholder="الاسم والكنية" /></div>
-          <div class="f-group"><label class="f-label">رقم الموبايل السوري</label><input type="tel" id="cPhone" class="f-input" placeholder="09xxxxxxxx" dir="ltr" style="text-align:right;" /></div>
-          <div class="f-group"><label class="f-label">المحافظة</label><select id="cGov" class="f-select" onchange="renderCart()"></select></div>
-          <div class="f-group"><label class="f-label">العنوان بالتفصيل</label><input type="text" id="cAddr" class="f-input" placeholder="المنطقة، الشارع، أقرب معلم" /></div>
+        <div class="checkout-block">
+          <div class="block-title">📍 معلومات التوصيل في سوريا</div>
+          <div class="field-group"><label class="field-label">الاسم الكامل</label><input type="text" id="custName" class="field-input" placeholder="مثال: شام الأحمد" /></div>
+          <div class="field-group"><label class="field-label">رقم الموبايل السوري</label><input type="tel" id="custPhone" class="field-input" placeholder="09xxxxxxxx" dir="ltr" style="text-align:right;" /></div>
+          <div class="field-group"><label class="field-label">المحافظة</label><select id="custGov" class="field-select" onchange="renderCart()"></select></div>
+          <div class="field-group"><label class="field-label">العنوان بالتفصيل</label><input type="text" id="custAddress" class="field-input" placeholder="المنطقة، الشارع، أقرب معلم" /></div>
         </div>
 
-        <div class="block">
-          <div class="block-h">💳 طريقة الدفع</div>
-          <div class="pay-grid">
-            <div class="pay-opt active" id="payCod" onclick="setPay('cod')">💵 نقداً عند الاستلام</div>
-            <div class="pay-opt" id="paySham" onclick="setPay('sham')">📱 شام كاش / سيريتل كاش</div>
+        <div class="checkout-block">
+          <div class="block-title">💳 طريقة الدفع</div>
+          <div class="payment-grid">
+            <div class="pay-card selected" id="payCodCard" onclick="selectPayment('cod')"><div>💵</div><div class="pay-title">نقداً عند الاستلام</div></div>
+            <div class="pay-card" id="payEpayCard" onclick="selectPayment('epay')"><div>📱</div><div class="pay-title">شام كاش / سيريتل كاش</div></div>
           </div>
         </div>
 
-        <div class="block">
-          <div class="sum-row"><span>المجموع الفرعي</span><span id="sumSub">0</span></div>
-          <div class="sum-row" id="discRow" style="display:none; color:var(--success);"><span>خصم كود LUCILLE9</span><span id="sumDisc">0</span></div>
-          <div class="sum-row"><span id="sumShipLbl">أجور التوصيل</span><span id="sumShip">0</span></div>
-          <div class="sum-row total"><span>الإجمالي النهائي</span><span id="sumTotal">0</span></div>
+        <div class="checkout-block">
+          <div class="summary-row"><span>المجموع الفرعي</span><span id="sumSubtotal">0</span></div>
+          <div class="summary-row" id="discRow" style="display:none;color:var(--success);"><span>خصم LUCILLE9</span><span id="sumDisc">0</span></div>
+          <div class="summary-row"><span id="sumShippingLabel">أجور التوصيل</span><span id="sumShipping">0</span></div>
+          <div class="summary-row total"><span>الإجمالي النهائي</span><span id="sumTotal">0</span></div>
         </div>
 
-        <button class="btn-wa" onclick="sendWhatsApp()">💬 تأكيد وإرسال الطلب عبر واتساب</button>
+        <button class="btn-whatsapp-order" onclick="submitWhatsAppOrder()">💬 تأكيد وإرسال الطلب عبر واتساب</button>
       </div>
     </div>
   </aside>
 
-  <!-- BOTTOM APP NAV -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>الرئيسية</button>
-    <button class="nav-btn" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})"><span>🧴</span>منتجات</button>
-    <button class="nav-btn" onclick="document.getElementById('atlas').scrollIntoView({behavior:'smooth'})"><span>🌿</span>التركيبات</button>
-    <button class="nav-btn" onclick="openDrawer()"><span>🛍️</span>السلة (<b id="navCount">0</b>)</button>
-  </nav>
-
   <div class="toast" id="toast"></div>
-                                   <script>
-    const WHATSAPP_NUM = "963992761156";
+  <canvas id="confettiCanvas"></canvas>
+    <script>
+    const WHATSAPP_NUMBER = "963992761156";
     const USD_RATE = 13500;
-    const FREE_SHIP_USD = 60;
+    const FREE_SHIP_USD = 40;
 
-    const GOVS = [
+    const GOVERNORATES = [
       { name: "دمشق", usd: 2 },
       { name: "ريف دمشق", usd: 3 },
       { name: "حلب", usd: 4 },
@@ -552,45 +643,18 @@
       { name: "درعا", usd: 3.5 }
     ];
 
-    const CATS = [
-      { id: "all", label: "الكل (4)" },
-      { id: "face", label: "العناية بالبشرة" },
-      { id: "body", label: "العناية بالجسم" }
-    ];
-
     const PRODUCTS = [
       {
-        id: "vit-c", cat: "face", catLabel: "العناية بالبشرة",
-        name: "سيروم فيتامين C والكولاجين",
-        vol: "30 مل", stock: "185 متوفر في المخزون", usd: 24,
-        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-s-vc-front.webp?v=1795182394&width=460",
-        shortDesc: "سيروم خفيف للبشرة الباهتة يحتوي على 7% من فيتامين C و1% من الكولاجين المتحلّل. صباحاً، وزّعي قطرتين أو ثلاثاً على الوجه والرقبة قبل المرطّب.",
-        acc1Title: "ملاحظات التركيبة وأبرز المكوّنات",
-        specs: [
-          { k: "احتياجات البشرة", v: "البهتان وقلة الإشراقة" },
-          { k: "القوام", v: "قطرات خفيفة تنساب من أطراف الأصابع على الوجه والرقبة." },
-          { k: "أبرز المكوّنات", v: "7% فيتامين C • 1% كولاجين متحلّل • تركيبة نباتية 100%" }
-        ],
-        acc2Title: "روتين الاستخدام (غسول ← سيروم ← مرطّب ← واقي شمس)",
-        steps: [
-          "ابدئي صباحاً على بشرة نظيفة.",
-          "ضعي قطرتين أو ثلاثاً على أطراف أصابعك ووزّعيها برفق على الوجه والرقبة.",
-          "ضعي المرطّب ثم واقي الشمس لإتمام روتين الصباح."
-        ],
-        note: "احفظي القطّارة نظيفة دون ملامسة طرفها للبشرة مباشرة، وأغلقي العبوة جيداً بعد الاستخدام.",
-        faq: "كم قطرة تكفي؟ قطرتان إلى ثلاث صباحاً تكفي للوجه والرقبة وتمنح إشراقة ملحوظة وملمساً ناعماً مع الاستخدام المنتظم."
-      },
-      {
-        id: "greentea-scrub", cat: "body", catLabel: "العناية بالجسم",
+        id: "greentea-scrub", category: "body", catLabel: "العناية بالجسم • 250 غ",
         name: "مقشّر الجسم بالشاي الأخضر والألوفيرا",
-        vol: "250 غ", stock: "199 متوفر في المخزون", usd: 17,
-        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-scrub-yesil-cay-aloe-front.webp?v=1795182519&width=460",
-        shortDesc: "رائحة منعشة تستحضر أوراق الشاي، مع بلورات سكر خضراء وزيت اللوز الحلو. وتضم التركيبة مستخلصَي الشاي الأخضر والألوفيرا.",
+        subtitle: "رائحة منعشة تستحضر أوراق الشاي، مع بلورات سكر خضراء وزيت اللوز الحلو ومستخلصَي الشاي الأخضر والألوفيرا.",
+        usd: 17, oldUsd: 21, rating: "4.8", badge: "انتعاش عشبي", hot: false,
+        img: "https://i.postimg.cc/2jdLs3DW/IMG-bc766dbc-2c65-45a8-95f3-05f7d0eba8fc.jpg",
         acc1Title: "الرائحة والقوام وأبرز المكوّنات",
         specs: [
           { k: "العائلة العطرية", v: "عشبي منعش (انتعاش أوراق الشاي)" },
           { k: "القوام", v: "يبدو السكر الأخضر متماسكاً في العبوة، وتتفرّق بلوراته مع الماء والتدليك الخفيف." },
-          { k: "أبرز المكوّنات", v: "حبيبات السكر • مستخلص الشاي الأخضر • مستخلص الألوفيرا • زيت اللوز الحلو" }
+          { k: "أبرز المكوّنات", v: "حبيبات السكر • مستخلص الشاي الأخضر • الألوفيرا • زيت اللوز الحلو" }
         ],
         acc2Title: "روتين العناية بالجسم (أثناء الاستحمام)",
         steps: [
@@ -598,19 +662,38 @@
           "دلّكي البشرة الرطبة بحركات دائرية صغيرة وبرفق.",
           "اشطفي الحبيبات بالماء وأغلقي العبوة."
         ],
-        note: "ملاحظة عند الاستعمال: هذا المقشّر مخصّص للجسم. اتبعي تعليمات العبوة لمعرفة عدد مرات الاستخدام.",
-        faq: "هل يمكنني وضع اللوشن بعد المقشّر؟ نعم، اشطفي الحبيبات جيداً وجفّفي جسمك برفق ثم وزّعي لوشن الجسم المفضّل لديكِ."
+        note: "هذا المقشّر مخصّص للجسم فقط، ويمكن وضع اللوشن المرطّب مباشرة بعد التجفيف."
       },
       {
-        id: "coffee-scrub", cat: "body", catLabel: "العناية بالجسم",
+        id: "vit-c", category: "face", catLabel: "العناية بالبشرة • 30 مل",
+        name: "سيروم فيتامين C والكولاجين",
+        subtitle: "سيروم خفيف للبشرة الباهتة يحتوي على 7% فيتامين C و1% كولاجين متحلّل لإشراقة فورية وتوحيد اللون.",
+        usd: 24, oldUsd: 29, rating: "4.9", badge: "الأكثر مبيعاً", hot: true,
+        img: "https://i.postimg.cc/xjGNwq2b/IMG-9a684b2c-299d-4a0a-82a5-86422bacc5aa.jpg",
+        acc1Title: "ملاحظات التركيبة وأبرز المكوّنات",
+        specs: [
+          { k: "احتياجات البشرة", v: "البهتان وقلة الإشراقة" },
+          { k: "القوام", v: "قطرات خفيفة تنساب من أطراف الأصابع على الوجه والرقبة." },
+          { k: "أبرز المكوّنات", v: "7% فيتامين C • 1% كولاجين متحلّل • تركيبة نباتية 100%" }
+        ],
+        acc2Title: "روتين الصباح (غسول ← سيروم ← مرطّب ← واقي)",
+        steps: [
+          "ابدئي صباحاً على بشرة نظيفة.",
+          "ضعي قطرتين أو ثلاثاً على أطراف أصابعك ووزّعيها برفق على الوجه والرقبة.",
+          "ضعي المرطّب ثم واقي الشمس لإتمام الروتين."
+        ],
+        note: "احفظي القطّارة نظيفة دون ملامسة طرفها للبشرة مباشرة، وأغلقي العبوة جيداً."
+      },
+      {
+        id: "coffee-scrub", category: "body", catLabel: "العناية بالجسم • 250 غ",
         name: "مقشّر الجسم بقهوة أرابيكا",
-        vol: "250 غ", stock: "196 متوفر في المخزون", usd: 17,
-        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-scrub-kahve-front.webp?v=1795182496&width=460",
-        shortDesc: "عند فتح العبوة تفوح رائحة البنّ المحمّص. تمنح بلورات السكر المقشّر البني الداكن قوامه الحبيبي، وتضم التركيبة مستخلص حبوب البن وزيت اللوز الحلو.",
+        subtitle: "تفوح رائحة البنّ المحمّص فور فتح العبوة، ببلورات سكر طبيعية ومستخلص حبوب البن وزيت اللوز الحلو لنعومة حريرية.",
+        usd: 17, oldUsd: 21, rating: "5.0", badge: "مقشّر القهوة", hot: true,
+        img: "https://i.postimg.cc/y6h3MWHg/IMG-a34f14fa-b7ec-4b93-885b-51af9ced2068.jpg",
         acc1Title: "الرائحة والقوام وأبرز المكوّنات",
         specs: [
           { k: "العائلة العطرية", v: "دافئ ومحمّص (رائحة البنّ المحمّص)" },
-          { k: "القوام", v: "يمكنك تحسّس حبيبات السكر بأطراف أصابعك في المقشّر البني الداكن، تتفرّق عند تدليكها على بشرة رطبة." },
+          { k: "القوام", v: "حبيبات سكر طبيعية بالمقشّر البني الداكن تتفرّق بلطف عند التدليك." },
           { k: "أبرز المكوّنات", v: "حبيبات السكر • مستخلص حبوب البن • زيت اللوز الحلو" }
         ],
         acc2Title: "روتين العناية بالجسم (أثناء الاستحمام)",
@@ -619,20 +702,19 @@
           "دلّكي البشرة الرطبة بحركات دائرية صغيرة وبرفق.",
           "اشطفي الحبيبات بالماء وأغلقي العبوة."
         ],
-        note: "ملاحظة عند الاستعمال: المقشّر جاهز للاستخدام المباشر ومخصّص لبشرة الجسم فقط.",
-        faq: "هل القوام الحبيبي من القهوة أم السكر؟ يأتي القوام المقشّر من بلورات السكر الطبيعية، مدعّماً بمستخلص حبوب البن وزيت اللوز الحلو."
+        note: "جاهز للاستخدام المباشر أثناء الاستحمام دون الحاجة لخلطه مسبقاً."
       },
       {
-        id: "face-gel", cat: "face", catLabel: "العناية بالبشرة",
+        id: "face-gel", category: "face", catLabel: "العناية بالبشرة • 200 مل",
         name: "جل تنظيف الوجه للبشرة الجافة والمختلطة",
-        vol: "200 مل", stock: "متوفر في المخزون", usd: 20,
-        img: "https://www.lucillecosmetic.com/cdn/shop/files/lc-nov20-c-dry-front.webp?v=1795182282&width=460",
-        shortDesc: "جل لتنظيف البشرة الجافة والمختلطة، خصوصاً إذا شعرتِ بجفاف الوجنتين بعد الغسل مع بقاء الجبهة والأنف دهنيّين. يُكوّن رغوة على البشرة المبلّلة تساعد على إزالة الشوائب وبقايا المكياج.",
+        subtitle: "مثالي إذا شعرتِ بجفاف الوجنتين بعد الغسل مع بقاء الجبهة والأنف دهنيّين. رغوة لطيفة تزيل الشوائب والمكياج.",
+        usd: 20, oldUsd: 24, rating: "4.9", badge: "خالٍ من SLS", hot: false,
+        img: "https://i.postimg.cc/v87xJDsr/IMG-42b01213-194e-4665-94a0-e37411865f56.jpg",
         acc1Title: "ملاحظات التركيبة وأبرز المكوّنات",
         specs: [
           { k: "احتياجات البشرة", v: "وجنتان تميلان إلى الجفاف وبشرة مختلطة" },
           { k: "القوام", v: "جل يرغي بين الأصابع المبللة ثم يُشطف بالماء." },
-          { k: "أبرز المكوّنات", v: "فيتامين A • فيتامين E • كولاجين متحلّل • خالٍ من SLS" }
+          { k: "أبرز المكوّنات", v: "فيتامين A • فيتامين E • كولاجين متحلّل • تركيبة نباتية" }
         ],
         acc2Title: "روتين التنظيف (بلّلي ← غسول ← اشطفي ← رطّبي)",
         steps: [
@@ -640,15 +722,14 @@
           "دلّكي الجل بأطراف الأصابع بلمسات خفيفة على الوجنتين الجافتين.",
           "اشطفي جيداً، وجفّفي بالتربيت ثم ضعي المرطّب."
         ],
-        note: "اختاري الغسول بحسب إحساس وجنتيكِ؛ هذه التركيبة تمنع الشد والجفاف بعد الغسل.",
-        faq: "هل يُستخدم على بشرة جافة أم مبللة؟ بلّلي وجهك أولاً بماء فاتر، ثم رغّي الجل بين أصابعك ودلّكي بلطف واشطفي."
+        note: "تركيبة متوازنة تمنع الإحساس بالشد والجفاف بعد الغسل."
       }
     ];
 
     let currency = "SYP";
-    let activeCat = "all";
+    let activeFilter = "all";
     let cart = [];
-    let payMethod = "cod";
+    let paymentMethod = "cod";
     let discountUsd = 0;
 
     function fmt(usd) {
@@ -657,85 +738,81 @@
       return syp.toLocaleString("en-US") + " ل.س";
     }
 
-    let tmr;
-    function toast(msg) {
+    let toastTimer;
+    function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg; el.classList.add("show");
-      clearTimeout(tmr); tmr = setTimeout(() => el.classList.remove("show"), 2000);
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2100);
     }
+
+    let remSec = (2 * 3600) + (45 * 60) + 19;
+    setInterval(() => {
+      if (remSec <= 0) remSec = 3 * 3600;
+      remSec--;
+      const h = String(Math.floor(remSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((remSec % 3600) / 60)).padStart(2, "0");
+      const s = String(remSec % 60).padStart(2, "0");
+      document.getElementById("countdownTimer").textContent = `${h}:${m}:${s}`;
+    }, 1000);
 
     function toggleCurrency() {
       currency = currency === "SYP" ? "USD" : "SYP";
-      document.getElementById("currBtn").textContent = currency === "SYP" ? "العملة: ل.س" : "العملة: $";
+      document.getElementById("currBtn").textContent = currency === "SYP" ? "ل.س" : "$";
       populateGovs(); renderProducts(); renderCart();
     }
 
-    function setCat(c) { activeCat = c; renderFilters(); renderProducts(); }
-
-    function renderFilters() {
-      document.getElementById("catPills").innerHTML = CATS.map(c =>
-        `<button class="pill ${activeCat === c.id ? 'active' : ''}" onclick="setCat('${c.id}')">${c.label}</button>`
-      ).join("");
+    function setFilter(cat, btn) {
+      activeFilter = cat;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
     }
 
     function toggleAcc(btn) {
       const item = btn.closest(".acc-item");
       const list = item.closest(".acc-list");
-      const wasOpen = item.classList.contains("open");
+      const open = item.classList.contains("open");
       list.querySelectorAll(".acc-item").forEach(i => i.classList.remove("open"));
-      if (!wasOpen) item.classList.add("open");
+      if (!open) item.classList.add("open");
     }
 
     function renderProducts() {
-      const list = activeCat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
+      const list = activeFilter === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeFilter);
       document.getElementById("productsGrid").innerHTML = list.map(p => `
-        <article class="p-card">
-          <div class="p-media">
+        <article class="product-card">
+          <div class="product-media">
             <img src="${p.img}" alt="${p.name}" loading="lazy" />
-            <span class="p-vegan">🌿 تركيبة نباتية</span>
-            <span class="p-vol-chip">${p.vol}</span>
-            <span class="p-stock"><i></i>${p.stock}</span>
+            <span class="product-badge ${p.hot ? 'hot' : ''}">${p.badge}</span>
+            <span class="rating-chip">★ ${p.rating}</span>
+            <div class="product-crest-seal">L</div>
           </div>
-          <div class="p-body">
-            <div class="p-cat-lbl">${p.catLabel}</div>
-            <h3 class="p-title">${p.name}</h3>
-            <p class="p-short">${p.shortDesc}</p>
-
-            <div class="p-buy-row">
-              <div class="p-price-box">
-                <span class="p-price">${fmt(p.usd)}</span>
-                <span class="p-price-sub">شامل الفحص قبل الاستلام</span>
+          <div class="product-body">
+            <div class="product-meta-line">${p.catLabel}</div>
+            <h3 class="product-name">${p.name}</h3>
+            <p class="product-subtitle">${p.subtitle}</p>
+            <div class="product-footer">
+              <div class="price-stack">
+                <span class="price-old">${fmt(p.oldUsd)}</span>
+                <span class="price-now">${fmt(p.usd)}</span>
               </div>
-              <button type="button" class="btn-add" onclick="addCart('${p.id}')">+ أضيفي للسلة</button>
+              <button type="button" class="btn-add" onclick="addToCart('${p.id}', this)">+ أضيفي للسلة</button>
             </div>
-
             <div class="acc-list">
               <div class="acc-item">
                 <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
                   <span>${p.acc1Title}</span><span class="acc-plus">+</span>
                 </button>
                 <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
-                  ${p.specs.map(s => `<div class="spec-row"><span class="spec-k">${s.k}</span><span class="spec-v">${s.v}</span></div>`).join("")}
+                  ${p.specs.map(s => `<div class="spec-row"><span class="spec-k">${s.k}</span><span>${s.v}</span></div>`).join("")}
                 </div></div></div>
               </div>
-
               <div class="acc-item">
                 <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
                   <span>${p.acc2Title}</span><span class="acc-plus">+</span>
                 </button>
                 <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
-                  ${p.steps.map((st, idx) => `<div class="step-row"><span class="step-num">0${idx + 1}</span><span>${st}</span></div>`).join("")}
+                  ${p.steps.map((st, i) => `<div class="step-row"><span class="step-num">0${i+1}</span><span>${st}</span></div>`).join("")}
                   <div class="note-box">${p.note}</div>
-                </div></div></div>
-              </div>
-
-              <div class="acc-item">
-                <button type="button" class="acc-trigger" onclick="toggleAcc(this)">
-                  <span>أسئلة حول المنتج وتفاصيل الخصم</span><span class="acc-plus">+</span>
-                </button>
-                <div class="acc-panel"><div class="acc-inner"><div class="acc-content">
-                  <p style="margin-bottom:8px;">${p.faq}</p>
-                  <div class="note-box">🎟️ استخدمي كود <strong>LUCILLE9</strong> داخل السلة للحصول على خصم فوري على طلبك.</div>
                 </div></div></div>
               </div>
             </div>
@@ -744,141 +821,140 @@
       `).join("");
     }
 
-    function addCart(id) {
+    function flyToCart(btnEl) {
+      if (!btnEl) return;
+      const s = btnEl.getBoundingClientRect(), t = document.getElementById("headerCartBtn").getBoundingClientRect();
+      const orb = document.createElement("div"); orb.className = "fly-orb";
+      orb.style.left = (s.left + s.width / 2) + "px"; orb.style.top = (s.top + s.height / 2) + "px";
+      document.body.appendChild(orb);
+      requestAnimationFrame(() => {
+        orb.style.transform = `translate(${t.left - s.left}px, ${t.top - s.top}px) scale(0.35)`;
+        orb.style.opacity = "0.2";
+      });
+      setTimeout(() => orb.remove(), 700);
+    }
+
+    function addToCart(id, btnEl) {
       const p = PRODUCTS.find(x => x.id === id);
       const ex = cart.find(i => i.id === id);
       if (ex) ex.qty++;
-      else cart.push({ id: p.id, name: p.name, vol: p.vol, usd: p.usd, img: p.img, qty: 1 });
-      const b = document.getElementById("cartBadge");
+      else cart.push({ id: p.id, name: p.name, usd: p.usd, img: p.img, qty: 1 });
+      flyToCart(btnEl);
+      const b = document.getElementById("headerCartBadge");
       b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
       setTimeout(() => b.classList.remove("bump"), 280);
-      renderCart();
-      toast(`تمت إضافة "${p.name}" للسلة ✨`);
+      renderCart(); showToast(`تمت إضافة "${p.name}" للسلة ✨`);
     }
 
-    function chgQty(id, d) {
-      const it = cart.find(i => i.id === id);
-      if (!it) return;
-      it.qty += d;
-      if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
+    function updateQty(id, d) {
+      const it = cart.find(i => i.id === id); if (!it) return;
+      it.qty += d; if (it.qty <= 0) cart = cart.filter(i => i.id !== id);
       renderCart();
     }
 
     function applyCoupon() {
       const code = document.getElementById("couponInput").value.trim().toUpperCase();
       const msg = document.getElementById("couponMsg");
-      if (code === "LUCILLE9") {
-        discountUsd = 4;
-        msg.style.color = "var(--success)";
-        msg.textContent = "✓ تم تطبيق خصم LUCILLE9 بنجاح!";
-      } else {
-        discountUsd = 0;
-        msg.style.color = "var(--danger)";
-        msg.textContent = "الكود غير صحيح — جرّبي كود LUCILLE9";
-      }
+      if (code === "LUCILLE9") { discountUsd = 4; msg.style.color = "var(--success)"; msg.textContent = "✓ تم تطبيق خصم LUCILLE9 بنجاح!"; }
+      else { discountUsd = 0; msg.style.color = "var(--danger)"; msg.textContent = "جرّبي كود LUCILLE9"; }
       renderCart();
     }
 
     function populateGovs() {
-      const sel = document.getElementById("cGov");
-      const prev = sel.value || GOVS[0].name;
-      sel.innerHTML = GOVS.map(g => `<option value="${g.name}" ${g.name === prev ? 'selected' : ''}>${g.name} — ${fmt(g.usd)}</option>`).join("");
+      const sel = document.getElementById("custGov");
+      const prev = sel.value || GOVERNORATES[0].name;
+      sel.innerHTML = GOVERNORATES.map(g => `<option value="${g.name}" ${g.name === prev ? 'selected' : ''}>${g.name} — ${fmt(g.usd)}</option>`).join("");
     }
 
     function renderCart() {
       const cnt = cart.reduce((s, i) => s + i.qty, 0);
       const sub = cart.reduce((s, i) => s + (i.usd * i.qty), 0);
-      document.getElementById("cartBadge").textContent = cnt;
-      document.getElementById("navCount").textContent = cnt;
+      const govName = document.getElementById("custGov").value || GOVERNORATES[0].name;
+      const gov = GOVERNORATES.find(g => g.name === govName) || GOVERNORATES[0];
+      const isFree = sub >= FREE_SHIP_USD && sub > 0;
+      const ship = sub === 0 ? 0 : (isFree ? 0 : gov.usd);
+      const effDisc = Math.min(discountUsd, sub);
 
-      const listEl = document.getElementById("cartList");
-      const box = document.getElementById("checkoutBox");
+      document.getElementById("headerCartBadge").textContent = cnt;
+      document.getElementById("floatCount").textContent = cnt;
+      document.getElementById("floatSubtotal").textContent = fmt(sub);
+      document.getElementById("floatingCartWrap").classList.toggle("visible", cnt > 0);
+
+      const pct = Math.min(100, Math.round((sub / FREE_SHIP_USD) * 100));
+      const bar = document.getElementById("shippingBar");
+      bar.style.width = pct + "%"; bar.classList.toggle("complete", isFree);
+      document.getElementById("shippingPercent").textContent = pct + "%";
+      document.getElementById("shippingText").innerHTML = isFree
+        ? `<span class="unlocked">🎉 مبروك! حصلتِ على التوصيل المجاني لجميع المحافظات</span>`
+        : `متبقي <strong>${fmt(FREE_SHIP_USD - sub)}</strong> للحصول على توصيل مجاني 🚚`;
+
+      const container = document.getElementById("cartItemsContainer");
+      const checkoutSec = document.getElementById("checkoutSection");
       if (!cart.length) {
-        listEl.innerHTML = `<div style="text-align:center;padding:34px 12px;color:var(--ink-soft);">🛍️ سلتك فارغة حالياً، اختاري منتجاتك من تشكيلة لوسيل.</div>`;
-        box.style.display = "none";
-        return;
+        container.innerHTML = `<div style="text-align:center;padding:34px;color:var(--ink-soft);">🛍️ سلتك فارغة حالياً</div>`;
+        checkoutSec.style.display = "none"; return;
       }
-      box.style.display = "block";
-      listEl.innerHTML = cart.map(i => `
+      checkoutSec.style.display = "block";
+      container.innerHTML = cart.map(i => `
         <div class="cart-item">
           <img src="${i.img}" alt="${i.name}" />
-          <div class="ci-info">
-            <div class="ci-name">${i.name} (${i.vol})</div>
-            <div class="ci-price">${fmt(i.usd * i.qty)}</div>
-          </div>
-          <div class="qty-box">
-            <button class="qty-btn" onclick="chgQty('${i.id}',1)">+</button>
-            <span style="font-size:0.82rem;font-weight:800;min-width:16px;text-align:center;">${i.qty}</span>
-            <button class="qty-btn" onclick="chgQty('${i.id}',-1)">${i.qty === 1 ? '×' : '−'}</button>
+          <div class="cart-item-info"><div class="cart-item-name">${i.name}</div><div class="cart-item-price">${fmt(i.usd * i.qty)}</div></div>
+          <div class="qty-stepper">
+            <button class="qty-btn" onclick="updateQty('${i.id}',1)">+</button>
+            <span style="font-weight:800;min-width:18px;text-align:center;">${i.qty}</span>
+            <button class="qty-btn" onclick="updateQty('${i.id}',-1)">${i.qty === 1 ? '×' : '−'}</button>
           </div>
         </div>
       `).join("");
 
-      const govName = document.getElementById("cGov").value || GOVS[0].name;
-      const gov = GOVS.find(g => g.name === govName) || GOVS[0];
-      const ship = sub >= FREE_SHIP_USD ? 0 : gov.usd;
-      const effDisc = Math.min(discountUsd, sub);
-
-      document.getElementById("sumSub").textContent = fmt(sub);
+      document.getElementById("sumSubtotal").textContent = fmt(sub);
       document.getElementById("discRow").style.display = effDisc > 0 ? "flex" : "none";
       document.getElementById("sumDisc").textContent = `− ${fmt(effDisc)}`;
-      document.getElementById("sumShipLbl").textContent = `أجور التوصيل (${govName})`;
-      document.getElementById("sumShip").innerHTML = ship === 0 ? `<span style="color:var(--success);font-weight:800;">مجاني 🎉</span>` : fmt(ship);
+      document.getElementById("sumShippingLabel").textContent = `أجور التوصيل (${govName})`;
+      document.getElementById("sumShipping").innerHTML = isFree ? `<span style="color:var(--success);font-weight:800;">مجاني 🎉</span>` : fmt(ship);
       document.getElementById("sumTotal").textContent = fmt(sub - effDisc + ship);
     }
 
-    function setPay(m) {
-      payMethod = m;
-      document.getElementById("payCod").classList.toggle("active", m === "cod");
-      document.getElementById("paySham").classList.toggle("active", m === "sham");
+    function openDrawer() { document.getElementById("drawerBackdrop").classList.add("open"); document.getElementById("cartDrawer").classList.add("open"); }
+    function closeDrawer() { document.getElementById("drawerBackdrop").classList.remove("open"); document.getElementById("cartDrawer").classList.remove("open"); }
+    function selectPayment(m) {
+      paymentMethod = m;
+      document.getElementById("payCodCard").classList.toggle("selected", m === "cod");
+      document.getElementById("payEpayCard").classList.toggle("selected", m === "epay");
     }
 
-    function sendWhatsApp() {
+    function submitWhatsAppOrder() {
       if (!cart.length) return;
-      const name = document.getElementById("cName").value.trim();
-      const phone = document.getElementById("cPhone").value.trim();
-      const addr = document.getElementById("cAddr").value.trim();
-      const govName = document.getElementById("cGov").value;
-      if (name.length < 2 || phone.length < 8 || addr.length < 3) {
-        toast("يرجى إكمال الاسم ورقم الموبايل والعنوان");
-        return;
-      }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const addr = document.getElementById("custAddress").value.trim();
+      const govName = document.getElementById("custGov").value;
+      if (name.length < 2 || phone.length < 8 || addr.length < 3) { showToast("يرجى إكمال بيانات التوصيل"); return; }
       const sub = cart.reduce((s, i) => s + (i.usd * i.qty), 0);
-      const gov = GOVS.find(g => g.name === govName) || GOVS[0];
+      const gov = GOVERNORATES.find(g => g.name === govName) || GOVERNORATES[0];
       const ship = sub >= FREE_SHIP_USD ? 0 : gov.usd;
       const effDisc = Math.min(discountUsd, sub);
       const id = Math.floor(1000 + Math.random() * 9000);
-
-      const items = cart.map((i, n) => `${n+1}. *${i.name}* (${i.vol}) × ${i.qty} = ${fmt(i.usd * i.qty)}`).join("\n");
+      const items = cart.map((i, n) => `${n+1}. *${i.name}* × ${i.qty} = ${fmt(i.usd * i.qty)}`).join("\n");
       const msg = [
-        `🌿 *طلب جديد — Lucille. Cosmetic Syria* 🌿`,
-        `🔖 رقم الطلب: *#${id}*`,
-        `━━━━━━━━━━━━━━`,
-        `👤 الاسم: ${name}`,
-        `📞 الموبايل: ${phone}`,
-        `📍 المحافظة: ${govName} — ${addr}`,
-        `━━━━━━━━━━━━━━`,
-        `🛍️ *المنتجات:*`,
-        items,
-        `━━━━━━━━━━━━━━`,
+        `✨ *طلب جديد — Lucille. Cosmetic Syria* ✨`,
+        `🔖 رقم الطلب: *#${id}*`, `━━━━━━━━━━━━━━`,
+        `👤 الاسم: ${name}`, `📞 الموبايل: ${phone}`, `📍 المحافظة: ${govName} — ${addr}`, `━━━━━━━━━━━━━━`,
+        items, `━━━━━━━━━━━━━━`,
         effDisc > 0 ? `🎟️ خصم LUCILLE9: −${fmt(effDisc)}` : "",
-        `💳 الدفع: ${payMethod === 'cod' ? 'نقداً عند الاستلام 💵' : 'شام كاش / سيريتل كاش 📱'}`,
+        `💳 الدفع: ${paymentMethod === 'cod' ? 'نقداً عند الاستلام 💵' : 'شام كاش / سيريتل كاش 📱'}`,
         `🚚 التوصيل: ${ship === 0 ? 'مجاني 🎉' : fmt(ship)}`,
         `💎 *الإجمالي النهائي: ${fmt(sub - effDisc + ship)}*`
       ].filter(Boolean).join("\n");
-
-      window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     }
 
-    function openDrawer() { document.getElementById("backdrop").classList.add("open"); document.getElementById("drawer").classList.add("open"); }
-    function closeDrawer() { document.getElementById("backdrop").classList.remove("open"); document.getElementById("drawer").classList.remove("open"); }
-
     (function init() {
-      populateGovs(); renderFilters(); renderProducts(); renderCart();
+      populateGovs(); renderProducts(); renderCart();
       setTimeout(() => {
-        document.getElementById("preloader").classList.add("hide");
+        document.getElementById("goldPreloader").classList.add("hide");
         document.body.classList.remove("preloading");
-      }, 1200);
+      }, 1700);
     })();
   </script>
 </body>
